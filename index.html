@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कक्षा-12 — संस्कृत - शाश्वती द्वितीयभागः — योगस्य वैशिष्ट्यम्</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS CDN (for Excel Handling) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- jsPDF CDN (for PDF Generation) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cyber: ['Rajdhani', 'sans-serif'],
+                        sanskrit: ['Yatra One', 'serif'],
+                    },
+                    colors: {
+                        neonYellow: '#F3F315',
+                        neonCyan: '#00FFFF',
+                        neonBlue: '#3B82F6',
+                        neonGreen: '#10B981',
+                        neonRed: '#EF4444',
+                        darkNavy: '#020215',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020215;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B82F6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F3F315;
+        }
+
+        /* Pulsing & Glowing Animations */
+        @keyframes cyber-pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); border-color: rgba(0, 255, 255, 0.8); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 255, 0.8); border-color: rgba(243, 243, 21, 0.9); }
+        }
+        .cyber-glow {
+            animation: cyber-pulse 3s infinite;
+        }
+
+        @keyframes bg-glow-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .premium-bg {
+            background: linear-gradient(-45deg, #020215, #050522, #120224, #0b021d);
+            background-size: 400% 400%;
+            animation: bg-glow-flow 15s ease infinite;
+        }
+
+        /* Stage Lights Bottom Effect */
+        .stage-light-left {
+            background: radial-gradient(circle, rgba(0,255,255,0.2) 0%, rgba(0,0,0,0) 70%);
+            bottom: -50px;
+            left: 10%;
+        }
+        .stage-light-right {
+            background: radial-gradient(circle, rgba(243,243,21,0.15) 0%, rgba(0,0,0,0) 70%);
+            bottom: -50px;
+            right: 10%;
+        }
+
+        /* Text 3D Neon Effect */
+        .neon-text-3d {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8),
+                         0 0 10px #F3F315,
+                         0 0 20px rgba(243, 243, 21, 0.5);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8),
+                         0 0 10px #00FFFF,
+                         0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Option 3D press effect */
+        .option-btn {
+            transform: translateY(0);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .option-btn:active {
+            transform: translateY(4px);
+        }
+
+        /* Particle Canvas */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="premium-bg text-white font-cyber min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+
+    <!-- Ambient Particles Background Canvas -->
+    <canvas id="particles"></canvas>
+
+    <!-- Header Section (Always Visible) -->
+    <header class="w-full bg-slate-950/80 backdrop-blur-md border-b border-cyan-500/30 sticky top-0 z-40 py-4 px-4 md:px-8 shadow-2xl shadow-cyan-950/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Left Header Area -->
+            <div class="flex items-center space-x-4">
+                <div class="bg-gradient-to-br from-cyan-500 to-yellow-400 p-1 rounded-lg shadow-lg">
+                    <div class="bg-slate-900 p-2 rounded-md">
+                        <i class="fa-solid fa-om text-neonYellow text-2xl animate-spin-slow"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="neon-text-3d font-sanskrit text-lg md:text-xl text-neonYellow tracking-wider">
+                        कक्षा-12 — संस्कृत - शाश्वती द्वितीयभागः
+                    </h1>
+                    <p class="text-xs md:text-sm text-cyan-400 tracking-widest uppercase font-semibold">
+                        पाठः — “योगस्य वैशिष्ट्यम्”
+                    </p>
+                </div>
+            </div>
+
+            <!-- School/Author Center Branding -->
+            <div class="text-center md:block hidden">
+                <span class="text-xs text-slate-400 block uppercase font-bold tracking-widest">Presenter</span>
+                <span class="text-cyan-300 font-bold text-sm tracking-widest">R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU</span>
+            </div>
+
+            <!-- Right Header Area (Clock / Live Info) -->
+            <div class="flex items-center space-x-6">
+                <div class="text-right">
+                    <span id="header-date" class="text-xs text-slate-400 block uppercase font-bold tracking-widest">---</span>
+                    <span id="header-clock" class="text-sm md:text-base font-bold text-neonCyan tracking-wider neon-text-cyan flex items-center justify-end gap-2">
+                        <i class="fa-regular fa-clock text-xs text-cyan-400 animate-pulse"></i> 00:00:00 AM
+                    </span>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-700/50 rounded-lg p-2 flex items-center space-x-3 text-xs md:text-sm">
+                    <span class="text-slate-400"><i class="fa-solid fa-user-graduate text-neonYellow"></i></span>
+                    <span id="header-student-name" class="font-bold text-slate-100 max-w-[120px] truncate">अतिथिः</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Decorative Stage Lights at the Bottom of screen -->
+    <div class="absolute w-96 h-96 stage-light-left rounded-full filter blur-3xl pointer-events-none z-0"></div>
+    <div class="absolute w-96 h-96 stage-light-right rounded-full filter blur-3xl pointer-events-none z-0"></div>
+
+    <!-- MAIN INTERACTIVE ARENA -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-6 z-10 relative">
+
+        <!-- ================= STUDENT REGISTRATION PANEL (POPUP FORM) ================= -->
+        <section id="registration-panel" class="w-full max-w-xl bg-slate-900/95 backdrop-blur-xl border border-cyan-500/40 rounded-2xl p-6 md:p-8 shadow-2xl cyber-glow transition-all duration-500 transform scale-100 relative">
+            
+            <div class="absolute top-4 right-4 bg-slate-950 p-2 rounded-full border border-yellow-500/20 text-neonYellow animate-pulse">
+                <i class="fa-solid fa-shield-halved text-lg"></i>
+            </div>
+
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold font-sanskrit text-neonYellow neon-text-3d tracking-widest mb-2">छात्र विवरण पञ्जीकरणम्</h2>
+                <p class="text-cyan-400 text-sm tracking-wide">Please enter academic credentials to unlock the dynamic Sanskrit examination terminal.</p>
+                <div class="w-1/3 h-0.5 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <form id="student-form" class="space-y-6" onsubmit="event.preventDefault(); startQuizSession();">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">
+                        <i class="fa-regular fa-user text-neonCyan mr-1"></i> Student Full Name / छात्रस्य नाम
+                    </label>
+                    <input type="text" id="student-name" required placeholder="जैसे: अमित कुमार पाठक" class="w-full bg-slate-950/90 border border-slate-700/60 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-950 rounded-lg px-4 py-3 text-white font-semibold transition-all duration-300">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">
+                        <i class="fa-solid fa-id-badge text-neonYellow mr-1"></i> Class Roll Number / अनुक्रमाङ्कः
+                    </label>
+                    <input type="number" id="student-roll" required placeholder="जैसे: 12401" class="w-full bg-slate-950/90 border border-slate-700/60 focus:border-neonYellow focus:ring-2 focus:ring-yellow-950 rounded-lg px-4 py-3 text-white font-semibold transition-all duration-300">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-slate-400 font-bold mb-2">
+                        <i class="fa-solid fa-school text-neonBlue mr-1"></i> School Name / विद्यालयस्य नाम
+                    </label>
+                    <input type="text" id="student-school" required value="R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU" class="w-full bg-slate-950/90 border border-slate-700/60 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-950 rounded-lg px-4 py-3 text-white font-semibold transition-all duration-300">
+                </div>
+
+                <div id="registration-error" class="hidden text-rose-500 text-sm bg-rose-950/50 border border-rose-800/50 p-3 rounded-lg flex items-center space-x-2">
+                    <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
+                    <span>कृपया सभी क्षेत्रों को सही ढंग से भरें।</span>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold tracking-widest py-4 px-6 rounded-xl shadow-lg hover:shadow-cyan-500/20 active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 text-lg uppercase border border-cyan-400/30">
+                    <span>अनुमोदित करें / Start Quiz</span>
+                    <i class="fa-solid fa-arrow-right-long text-neonYellow animate-pulse"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- ================= QUIZ CONSOLE SCREEN (DYNAMIC CONTENT) ================= -->
+        <section id="quiz-panel" class="hidden w-full max-w-4xl bg-slate-950/80 backdrop-blur-xl border border-cyan-500/30 rounded-2xl p-6 md:p-8 shadow-2xl relative">
+            
+            <!-- Quiz Dashboard Bar -->
+            <div class="flex justify-between items-center pb-4 mb-6 border-b border-slate-800/80">
+                <div class="flex items-center space-x-4">
+                    <span class="text-xs uppercase font-bold tracking-widest text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+                        प्रगतिः: <span id="current-index" class="text-neonYellow">1</span> / <span id="total-limit">15</span>
+                    </span>
+                    <span class="text-xs uppercase font-bold tracking-widest text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+                        अङ्काः: <span id="current-score" class="text-neonGreen">0</span>
+                    </span>
+                </div>
+                <div class="w-1/3 bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                    <div id="progress-bar-fill" class="bg-gradient-to-r from-cyan-500 to-yellow-400 h-full w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+
+            <!-- Question Box Container -->
+            <div class="mb-8">
+                <div id="question-card" class="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900 border border-cyan-500/20 rounded-xl p-6 md:p-8 text-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-24 h-24 bg-cyan-500/5 rounded-full blur-xl"></div>
+                    <h3 id="question-text" class="text-xl md:text-2xl font-sanskrit text-white font-bold leading-relaxed tracking-wide">
+                        संस्कृत व्याकरणस्य प्रणेता कः?
+                    </h3>
+                </div>
+            </div>
+
+            <!-- MANDATORY 2X2 GRID OPTION SCHEMATIC -->
+            <div class="grid grid-cols-2 gap-4 md:gap-6 mb-8" id="options-grid">
+                <!-- Option Button Template (Option A) -->
+                <button onclick="handleOptionClick(0)" class="option-btn group bg-slate-900/90 border border-slate-800 hover:border-cyan-500/80 hover:shadow-cyan-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 hover:scale-[1.02] shadow-md focus:outline-none relative">
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="bg-slate-800 group-hover:bg-cyan-500/20 text-cyan-400 group-hover:text-neonYellow border border-slate-700/50 rounded-lg w-10 h-10 flex items-center justify-center font-bold text-sm shrink-0 transition-all">A</span>
+                        <span class="text-sm md:text-base font-semibold text-slate-200 group-hover:text-white" id="option-0-text">प्रायोगिक व्याकरणम्</span>
+                    </div>
+                    <div class="status-marker shrink-0 w-6 h-6 rounded-full border border-slate-800 flex items-center justify-center text-xs"></div>
+                </button>
+
+                <!-- Option Button Template (Option B) -->
+                <button onclick="handleOptionClick(1)" class="option-btn group bg-slate-900/90 border border-slate-800 hover:border-cyan-500/80 hover:shadow-cyan-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 hover:scale-[1.02] shadow-md focus:outline-none relative">
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="bg-slate-800 group-hover:bg-cyan-500/20 text-cyan-400 group-hover:text-neonYellow border border-slate-700/50 rounded-lg w-10 h-10 flex items-center justify-center font-bold text-sm shrink-0 transition-all">B</span>
+                        <span class="text-sm md:text-base font-semibold text-slate-200 group-hover:text-white" id="option-1-text">पाणिनिः</span>
+                    </div>
+                    <div class="status-marker shrink-0 w-6 h-6 rounded-full border border-slate-800 flex items-center justify-center text-xs"></div>
+                </button>
+
+                <!-- Option Button Template (Option C) -->
+                <button onclick="handleOptionClick(2)" class="option-btn group bg-slate-900/90 border border-slate-800 hover:border-cyan-500/80 hover:shadow-cyan-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 hover:scale-[1.02] shadow-md focus:outline-none relative">
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="bg-slate-800 group-hover:bg-cyan-500/20 text-cyan-400 group-hover:text-neonYellow border border-slate-700/50 rounded-lg w-10 h-10 flex items-center justify-center font-bold text-sm shrink-0 transition-all">C</span>
+                        <span class="text-sm md:text-base font-semibold text-slate-200 group-hover:text-white" id="option-2-text">पतञ्जलिः</span>
+                    </div>
+                    <div class="status-marker shrink-0 w-6 h-6 rounded-full border border-slate-800 flex items-center justify-center text-xs"></div>
+                </button>
+
+                <!-- Option Button Template (Option D) -->
+                <button onclick="handleOptionClick(3)" class="option-btn group bg-slate-900/90 border border-slate-800 hover:border-cyan-500/80 hover:shadow-cyan-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 hover:scale-[1.02] shadow-md focus:outline-none relative">
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="bg-slate-800 group-hover:bg-cyan-500/20 text-cyan-400 group-hover:text-neonYellow border border-slate-700/50 rounded-lg w-10 h-10 flex items-center justify-center font-bold text-sm shrink-0 transition-all">D</span>
+                        <span class="text-sm md:text-base font-semibold text-slate-200 group-hover:text-white" id="option-3-text">वररुचिः</span>
+                    </div>
+                    <div class="status-marker shrink-0 w-6 h-6 rounded-full border border-slate-800 flex items-center justify-center text-xs"></div>
+                </button>
+            </div>
+
+            <!-- EXPLANATION DRAWER SYSTEM -->
+            <div id="explanation-drawer" class="hidden transform scale-95 opacity-0 bg-cyan-950/25 border border-cyan-500/30 rounded-xl p-4 md:p-6 mb-8 transition-all duration-500">
+                <div class="flex items-start space-x-3">
+                    <span class="text-neonCyan text-xl"><i class="fa-solid fa-wand-magic-sparkles animate-spin-slow"></i></span>
+                    <div>
+                        <h4 class="text-sm uppercase tracking-widest text-neonCyan font-bold mb-1">व्याख्या / Explanation:</h4>
+                        <p id="explanation-content" class="text-slate-300 text-sm leading-relaxed font-sanskrit">
+                            --
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Actions Container -->
+            <div class="flex justify-end">
+                <button id="btn-next" onclick="loadNextQuestion()" disabled class="bg-gradient-to-r from-slate-800 to-slate-900 border border-slate-700 text-slate-500 cursor-not-allowed font-bold tracking-widest py-3.5 px-8 rounded-xl shadow-lg active:scale-95 transition-all duration-300 flex items-center space-x-3">
+                    <span>अगला प्रश्न / Next Question</span>
+                    <i class="fa-solid fa-circle-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PREMIUM RESULTS ARENA ================= -->
+        <section id="results-panel" class="hidden w-full max-w-4xl bg-slate-950/90 backdrop-blur-2xl border border-yellow-500/30 rounded-2xl p-6 md:p-8 shadow-2xl relative cyber-glow transition-all duration-500">
+            <div class="text-center mb-8">
+                <div class="inline-block p-1 bg-gradient-to-tr from-cyan-400 to-yellow-300 rounded-full shadow-lg mb-4">
+                    <div class="bg-slate-950 px-6 py-2 rounded-full border border-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-neonYellow text-xl animate-pulse"></i>
+                        <span class="text-neonYellow font-bold tracking-widest text-sm uppercase">परीक्षा सम्पन्नम्! / Exam Completed</span>
+                    </div>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold font-sanskrit text-white tracking-widest">योगस्य वैशिष्ट्यम् - परिणाम-पत्रम्</h2>
+                <p class="text-xs text-slate-400 tracking-widest uppercase mt-2">R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU</p>
+            </div>
+
+            <!-- Performance Dashboard -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-center">
+                <!-- Circular Metrics Gauge -->
+                <div class="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                    <div class="relative w-36 h-36 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="72" cy="72" r="62" stroke="#0f172a" stroke-width="12" fill="transparent" />
+                            <circle id="gauge-fill" cx="72" cy="72" r="62" stroke="#00FFFF" stroke-width="12" fill="transparent" stroke-dasharray="390" stroke-dashoffset="390" class="transition-all duration-1000 ease-out" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span id="score-percentage" class="text-2xl md:text-3xl font-bold tracking-tighter text-white">0%</span>
+                            <span id="performance-badge" class="text-[10px] uppercase tracking-wider text-neonYellow font-bold mt-1 bg-slate-950 px-2 py-0.5 rounded border border-yellow-500/20">--</span>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-4">कुल प्राप्ताङ्कः / Final Grade</span>
+                </div>
+
+                <!-- Detailed Text Statistics Grid -->
+                <div class="md:col-span-2 grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs text-slate-400 font-bold uppercase block tracking-wider">छात्रः / Name</span>
+                        <span id="res-student-name" class="text-lg font-bold text-white tracking-wide">--</span>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs text-slate-400 font-bold uppercase block tracking-wider">अनुक्रमाङ्कः / Roll</span>
+                        <span id="res-student-roll" class="text-lg font-bold text-cyan-400">--</span>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4 col-span-2">
+                        <span class="text-xs text-slate-400 font-bold uppercase block tracking-wider">विद्यालयः / School</span>
+                        <span id="res-student-school" class="text-sm font-bold text-slate-300">--</span>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs text-slate-400 font-bold uppercase block tracking-wider text-neonGreen">शुद्धम् / Correct</span>
+                        <span id="res-correct" class="text-2xl font-bold text-neonGreen">0</span>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs text-slate-400 font-bold uppercase block tracking-wider text-neonRed">अशुद्धम् / Wrong</span>
+                        <span id="res-wrong" class="text-2xl font-bold text-neonRed">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Master Student Record Board (Cumulative Cross-Attempts Persistence) -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-xl p-4 mb-8">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-2">
+                    <h3 class="text-sm font-bold tracking-widest uppercase text-neonCyan flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i> मास्टर डेटाबेस (ब्राउज़र रिकॉर्ड)
+                    </h3>
+                    <span class="text-xs bg-slate-800 px-2.5 py-1 rounded text-slate-400 font-mono">
+                        पञ्जीकरण संख्या: <span id="master-count" class="text-neonYellow">0</span>
+                    </span>
+                </div>
+                <div class="max-h-40 overflow-y-auto rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+                                <th class="p-2">क्रमाङ्कः</th>
+                                <th class="p-2">नाम</th>
+                                <th class="p-2">अनुक्रमाङ्कः</th>
+                                <th class="p-2">शुद्धम्</th>
+                                <th class="p-2">प्रतिशत</th>
+                                <th class="p-2">दिनाङ्कः</th>
+                            </tr>
+                        </thead>
+                        <tbody id="master-table-body" class="divide-y divide-slate-900 text-slate-300">
+                            <!-- Populated on result activation -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Operations Console Box -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Action 1: Re-authenticate/Restart -->
+                <button onclick="restartQuiz()" class="bg-slate-900 hover:bg-slate-800 border border-slate-700/60 text-white font-bold tracking-widest py-3 px-4 rounded-xl shadow transition-all duration-300 flex items-center justify-center gap-2 text-sm hover:scale-[1.03] active:scale-95">
+                    <i class="fa-solid fa-arrows-rotate text-neonYellow"></i>
+                    <span>पुनः आरम्भः / Restart</span>
+                </button>
+
+                <!-- Action 2: SheetJS Master Excel Download -->
+                <button onclick="downloadMasterExcel()" class="bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 font-bold tracking-widest py-3 px-4 rounded-xl shadow transition-all duration-300 flex items-center justify-center gap-2 text-sm hover:scale-[1.03] active:scale-95">
+                    <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                    <span>Master Excel DB</span>
+                </button>
+
+                <!-- Action 3: Individual PDF Generation -->
+                <button onclick="generateIndividualPDF()" class="bg-rose-950 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-bold tracking-widest py-3 px-4 rounded-xl shadow transition-all duration-300 flex items-center justify-center gap-2 text-sm hover:scale-[1.03] active:scale-95">
+                    <i class="fa-solid fa-file-pdf text-rose-400"></i>
+                    <span>Report PDF</span>
+                </button>
+
+                <!-- Action 4: Email Backup Dispatch -->
+                <button onclick="dispatchEmailBackup()" class="bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 font-bold tracking-widest py-3 px-4 rounded-xl shadow transition-all duration-300 flex items-center justify-center gap-2 text-sm hover:scale-[1.03] active:scale-95 col-span-1 sm:col-span-2 lg:col-span-1">
+                    <i class="fa-solid fa-envelope-open-text text-neonCyan animate-pulse"></i>
+                    <span>Send Backup Email</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Copyright Branding (Sticky Bottom) -->
+    <footer class="w-full bg-slate-950/90 border-t border-slate-900 py-4 px-4 text-center text-xs text-slate-400 select-none z-10 relative">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="text-cyan-500 font-bold">संस्कृत-शाश्वती २</span>
+                <span class="text-slate-600">|</span>
+                <span>योगस्य वैशिष्ट्यम् प्रणाली</span>
+            </div>
+            <div class="font-bold tracking-wider text-slate-300 text-[11px] md:text-xs">
+                Copyright © <span class="text-neonYellow">DR. RAJ KUMAR</span> | R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU
+            </div>
+            <div class="text-[10px] text-slate-500">
+                Crafted with Cyber-Neon UI Paradigm v4.2
+            </div>
+        </div>
+    </footer>
+
+    <!-- DYNAMIC JAVASCRIPT SYSTEM ENGINE -->
+    <script>
+        // Global State Objects
+        let currentStudent = {
+            name: '',
+            roll: '',
+            school: ''
+        };
+
+        let activeQuestionSet = [];
+        let currentIndex = 0;
+        let correctAnswersCount = 0;
+        let incorrectAnswersCount = 0;
+        let userHasAnswered = false;
+
+        // Cumulative Storage Config Key
+        const STORAGE_KEY = 'SITA_HIGH_SCHOOL_MASTER_DB';
+
+        // Initial Audio Web API Setup (Safeguard for Browser Block restrictions)
+        let audioCtx = null;
+        function playSfx(type) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    // Futuristic Dual-Chime Chord for "Correct"
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.15); // G5
+                    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.3, audioCtx.currentTime + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.5);
+                } else if (type === 'wrong') {
+                    // Synthetic low-frequency buzzer modulation for "Wrong"
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.4, audioCtx.currentTime + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.4);
+                }
+            } catch (err) {
+                console.warn("Audio Synthesis context was blocked or not supported yet.", err);
+            }
+        }
+
+        // 100 COMPREHENSIVE HIGH-QUALITY SANSKRIT EDUCATIONAL QUESTIONS DATABASE
+        const QUESTION_DATABASE = [
+            {
+                question: "1. संस्कृतभाषायाः जननी का अस्ति?",
+                options: ["हिन्दी", "प्राकृतम्", "वैदिकी भाषा", "पालि"],
+                correct: 2,
+                explanation: "संस्कृत का विकास वैदिक भाषा से हुआ है, अतः वैदिकी भाषा को इसकी जननी माना जाता है।"
+            },
+            {
+                question: "2. रामायणस्य रचयिता कः अस्ति?",
+                options: ["कालिदासः", "वाल्मीकिः", "वेदव्यासः", "पाणिनिः"],
+                correct: 1,
+                explanation: "महर्षि वाल्मीकि संस्कृत साहित्य के आदिकवि और रामायण महाकाव्य के रचयिता हैं।"
+            },
+            {
+                question: "3. महाभारतस्य कर्ता कः अस्ति?",
+                options: ["भासः", "कालिदासः", "वेदव्यासः", "बाणभट्टः"],
+                correct: 2,
+                explanation: "महर्षि वेदव्यास ने महाभारत की रचना की, जो कि विश्व का सबसे बड़ा महाकाव्य ग्रंथ है।"
+            },
+            {
+                question: "4. \"सत्यमेव जयते\" इति वाक्यं कस्मात् गृहीतम्?",
+                options: ["रामायणात्", "ऋग्वेदात्", "मुण्डकोपनिषदः", "गीतातः"],
+                correct: 2,
+                explanation: "यह भारत का राष्ट्रीय आदर्श वाक्य है, जो मुण्डकोपनिषद् से संकलित किया गया है।"
+            },
+            {
+                question: "5. संस्कृतव्याकरणस्य प्रणेता कः?",
+                options: ["पतञ्जलिः", "पाणिनिः", "भर्तृहरिः", "वररुचिः"],
+                correct: 1,
+                explanation: "महर्षि पाणिनि ने संस्कृत व्याकरण का वैज्ञानिक ग्रंथ 'अष्टाध्यायी' लिखा है।"
+            },
+            {
+                question: "6. कालिदासस्य प्रसिद्धं नाटकं किम्?",
+                options: ["स्वप्नवासवदत्तम्", "मृच्छकटिकम्", "अभिज्ञानशाकुन्तलम्", "मुद्राराक्षसम्"],
+                correct: 2,
+                explanation: "अभिज्ञानशाकुन्तलम् महाकवि कालिदास का विश्वप्रसिद्ध सात अंकों का नाटक है।"
+            },
+            {
+                question: "7. गीता कस्य ग्रन्थस्य अंशः अस्ति?",
+                options: ["रामायणस्य", "वेदस्य", "महाभारतस्य", "पुराणस्य"],
+                correct: 2,
+                explanation: "श्रीमद्भगवद्गीता महाभारत के भीष्मपर्व का अत्यंत महत्वपूर्ण धार्मिक-दार्शनिक अंश है।"
+            },
+            {
+                question: "8. \"विद्या ददाति विनयम्\" इत्यत्र \"विद्या\" पदं का विभक्तिः?",
+                options: ["द्वितीया", "तृतीया", "प्रथमा", "सप्तमी"],
+                correct: 2,
+                explanation: "\"विद्या\" वाक्य का कर्ता (Subject) होने के कारण प्रथमा विभक्ति एकवचन में है।"
+            },
+            {
+                question: "9. \"गच्छति\" इति क्रियापदस्य कालः कः?",
+                options: ["भूतकालः", "वर्तमानकालः", "भविष्यत्कालः", "आज्ञार्थः"],
+                correct: 1,
+                explanation: "\"गच्छति\" लट् लकार (वर्तमानकाल) प्रथम पुरुष एकवचन का रूप है जिसका अर्थ है 'वह जाता है'।"
+            },
+            {
+                question: "10. \"वसुधैव कुटुम्बकम्\" इत्यस्य अर्थः कः?",
+                options: ["पृथिवी माता अस्ति", "विश्वम् एकं कुटुम्बम् अस्ति", "परिवारः श्रेष्ठः अस्ति", "धनमेव सर्वम्"],
+                correct: 1,
+                explanation: "\"वसुधा एव कुटुम्बकम्\" अर्थात संपूर्ण पृथ्वी ही हमारा परिवार है, यह सनातन दर्शन का सार है।"
+            },
+            {
+                question: "11. 'योगस्य वैशिष्ट्यम्' कस्मिन् ग्रन्थे मुख्यतया प्रतिपादितम्?",
+                options: ["योगसूत्रे", "रामायणे", "कादम्बर्याम्", "रघुवंशे"],
+                correct: 0,
+                explanation: "योगस्य वैशिष्ट्यम् मुख्य रूप से महर्षि पतंजलि कृत योगसूत्र में व्याख्यायित किया गया है।"
+            },
+            {
+                question: "12. योगशास्त्रस्य आदिप्रवक्ता कः मन्यते?",
+                options: ["पाणिनिः", "हिरण्यगर्भः", "वसिष्ठः", "भरतमुनिः"],
+                correct: 1,
+                explanation: "योगशास्त्र के आदिप्रवक्ता शास्त्रों में मुख्य रूप से हिरण्यगर्भ को माना जाता है।"
+            },
+            {
+                question: "13. योगस्य अङ्गानि कति सन्ति?",
+                options: ["पञ्च", "षट्", "अष्ट", "दश"],
+                correct: 2,
+                explanation: "यम, नियम, आसन, प्राणायाम, प्रत्याहार, धारणा, ध्यान और समाधि - ये योग के अष्ट (8) अंग हैं।"
+            },
+            {
+                question: "14. चित्तवृत्तिनिरोधः कस्य लक्षणं वर्तते?",
+                options: ["ज्ञानस्य", "कर्मणः", "योगस्य", "भक्तेः"],
+                correct: 2,
+                explanation: "महर्षि पतंजलि के अनुसार 'योगश्चित्तवृत्तिनिरोधः' अर्थात् चित्त की वृत्तियों को रोकना ही योग है।"
+            },
+            {
+                question: "15. अष्टाङ्गयोगे प्रथमं सोपानं किम् अस्ति?",
+                options: ["नियमः", "यमः", "आसनम्", "प्राणायामः"],
+                correct: 1,
+                explanation: "अष्टांग योग के सोपानों में सर्वप्रथम सोपान 'यम' (अहिंसा, सत्य, अस्तेय, ब्रह्मचर्य, अपरिग्रह) है।"
+            },
+            {
+                question: "16. 'योगः कर्मसु ______' - रिक्तस्थानं पूरयत।",
+                options: ["शान्तिः", "कौशलम्", "जीवनम्", "मोक्षः"],
+                correct: 1,
+                explanation: "श्रीमद्भगवद्गीता के अनुसार 'योगः कर्मसु कौशलम्' अर्थात कर्मों में कुशलता ही योग है।"
+            },
+            {
+                question: "17. प्राणायामस्य कति प्रमुखाः भागाः भवन्ति?",
+                options: ["द्वौ", "त्रयः", "चत्वारः", "पञ्च"],
+                correct: 1,
+                explanation: "प्राणायाम के तीन प्रमुख अंग/भाग होते हैं: पूरक (श्वास लेना), कुम्भक (रोकना), और रेचक (छोड़ना)।"
+            },
+            {
+                question: "18. 'अपरिग्रहः' कस्य योग-अङ्गस्य अन्तर्गतः अस्ति?",
+                options: ["यमस्य", "नियमस्य", "आसनस्य", "धारणायाः"],
+                correct: 0,
+                explanation: "अपरिग्रह (अनावश्यक संचय न करना) यम के पाँच भेदों में से एक महत्वपूर्ण अंग है।"
+            },
+            {
+                question: "19. 'शौच' इति कस्य अङ्गस्य भेदः वर्तते?",
+                options: ["यमस्य", "नियमस्य", "प्राणायामस्य", "समाधेः"],
+                correct: 1,
+                explanation: "शौच, संतोष, तप, स्वाध्याय और ईश्वरप्रणिधान - ये पाँचों 'नियम' के अंग हैं।"
+            },
+            {
+                question: "20. पातञ्जलयोगसूत्रे कति पादाः सन्ति?",
+                options: ["त्रयः", "चत्वारः", "पञ्च", "षट्"],
+                correct: 1,
+                explanation: "योगसूत्र में चार पाद हैं: समाधिपाद, साधनपाद, विभूतिपाद और कैवल्यपाद।"
+            },
+            {
+                question: "21. रामायणे कति काण्डानि सन्ति?",
+                options: ["पञ्च", "षट्", "सप्त", "अष्ट"],
+                correct: 2,
+                explanation: "रामायण में सात काण्ड हैं: बाल, अयोध्या, अरण्य, किष्किन्धा, सुन्दर, युद्ध और उत्तर काण्ड।"
+            },
+            {
+                question: "22. महाभारते कति पर्वाणि सन्ति?",
+                options: ["दश", "द्वादश", "पञ्चदश", "अष्टादश"],
+                correct: 3,
+                explanation: "महाभारत कुल 18 पर्वों (जैसे आदिपर्व, भीष्मपर्व आदि) में विभाजित महाकाव्य है।"
+            },
+            {
+                question: "23. कालिदासस्य कति महाकाव्यानि सन्ति?",
+                options: ["एकम्", "द्वे", "त्रीणि", "चत्वारि"],
+                correct: 1,
+                explanation: "कालिदास ने दो महाकाव्य लिखे हैं: रघुवंशम् और कुमारसम्भवम्।"
+            },
+            {
+                question: "24. मेघदूतं किं काव्यं वर्तते?",
+                options: ["महाकाव्यम्", "गीतिकाव्यम्/खण्डकाव्यम्", "नाटकम्", "चम्पूकाव्यम्"],
+                correct: 1,
+                explanation: "मेघदूत महाकवि कालिदास द्वारा रचित एक अनुपम खण्डकाव्य (गीतिकाव्य) है।"
+            },
+            {
+                question: "25. पञ्चतन्त्रस्य रचयिता कः?",
+                options: ["नारायणपण्डितः", "विष्णुशर्मा", "बाणभट्टः", "भर्तृहरिः"],
+                correct: 1,
+                explanation: "पण्डित विष्णुशर्मा ने नीति और व्यावहारिक उपदेशों के लिए पंचतंत्र की रचना की थी।"
+            },
+            {
+                question: "26. हितोपदेशस्य रचयिता कः अस्ति?",
+                options: ["विष्णुशर्मा", "नारायणपण्डितः", "कालिदासः", "भासः"],
+                correct: 1,
+                explanation: "हितोपदेश के रचयिता नारायण पण्डित हैं, जिन्होंने नीतिपरक कथाओं का सृजन किया।"
+            },
+            {
+                question: "27. कादम्बर्याः रचयिता कः?",
+                options: ["बाणभट्टः", "दण्डी", "सुबन्धुः", "हर्षदेवः"],
+                correct: 0,
+                explanation: "कादम्बरी संस्कृत गद्य साहित्य का एक सर्वश्रेष्ठ उपन्यास है, जिसकी रचना बाणभट्ट ने की है।"
+            },
+            {
+                question: "28. 'शिशुपालवधम्' महाकाव्यस्य कर्ता कः?",
+                options: ["भारविः", "माघः", "श्रीहर्षः", "कालिदासः"],
+                correct: 1,
+                explanation: "महाकवि माघ शिशुपालवधम् के रचयिता हैं, जो संस्कृत के वृहत्त्रयी का एक हिस्सा है।"
+            },
+            {
+                question: "29. 'किरातार्जुनीयम्' महाकाव्यस्य लेखकः कः?",
+                options: ["माघः", "भारविः", "कालिदासः", "भट्टिः"],
+                correct: 1,
+                explanation: "भारवि अर्थगौरव के लिए प्रसिद्ध हैं, और उन्होंने 'किरातार्जुनीयम्' महाकाव्य की रचना की।"
+            },
+            {
+                question: "30. 'नैषधीयचरितम्' महाकाव्यस्य कर्ता कः?",
+                options: ["श्रीहर्षः", "बाणभट्टः", "कालिदासः", "भारविः"],
+                correct: 0,
+                explanation: "श्रीहर्ष नैषधीयचरितम् के रचयिता हैं, जिसमें राजा नल और दमयन्ती की कथा का वर्णन है।"
+            },
+            {
+                question: "31. वेदानां संख्या कति अस्ति?",
+                options: ["तिस्रः", "चतस्रः", "पञ्च", "षट्"],
+                correct: 1,
+                explanation: "वेदों की संख्या चार (4) है: ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद।"
+            },
+            {
+                question: "32. गायत्री मन्त्रः कस्मात् वेदात् प्राप्यते?",
+                options: ["यजुर्वेदात्", "ऋग्वेदात्", "सामवेदात्", "अथर्ववेदात्"],
+                correct: 1,
+                explanation: "गायत्री मन्त्र मुख्य रूप से ऋग्वेद के तृतीय मण्डल से प्राप्त होता है।"
+            },
+            {
+                question: "33. संगीतस्य वेदो कः उच्यते?",
+                options: ["ऋग्वेदः", "यजुर्वेदः", "सामवेदः", "अथर्ववेदः"],
+                correct: 2,
+                explanation: "सामवेद को भारतीय शास्त्रीय संगीत का मूल और संगीत का वेद माना जाता है।"
+            },
+            {
+                question: "34. वेदान्तानां संख्या उपनिषदां मुख्या कति?",
+                options: ["दश", "अष्टादश", "अष्टोत्तरशतम् (१०८)", "चतुर्विंशतिः"],
+                correct: 2,
+                explanation: "मुख्य उपनिषदों (वेदान्तों) की कुल पारंपरिक संख्या 108 मानी जाती है।"
+            },
+            {
+                question: "35. पुराणानां संख्या कति वर्तते?",
+                options: ["दश", "द्वादश", "अष्टादश (१८)", "विंशतिः"],
+                correct: 2,
+                explanation: "महर्षि व्यास के अनुसार कुल महापुराणों की संख्या अठारह (18) है।"
+            },
+            {
+                question: "36. अर्थशास्त्रस्य रचयिता कः?",
+                options: ["चाणक्यः", "मेधातिथिः", "मनुः", "याज्ञवल्क्यः"],
+                correct: 0,
+                explanation: "कौटिल्य (चाणक्य) ने प्रसिद्ध राजनीति और अर्थशास्त्र विषयक ग्रन्थ 'अर्थशास्त्र' की रचना की।"
+            },
+            {
+                question: "37. नाट्यशास्त्रस्य रचयिता कः मन्यते?",
+                options: ["कालिदासः", "भरतमुनिः", "भासः", "शूद्रकः"],
+                correct: 1,
+                explanation: "भरतमुनि को नाट्यशास्त्र का प्रणेता माना जाता है, जिसे पञ्चम वेद भी कहा जाता है।"
+            },
+            {
+                question: "38. स्वप्नवासवदत्तं कस्य कृतिः अस्ति?",
+                options: ["शूद्रकस्य", "भवभूतेः", "भासस्य", "विशाखदत्तस्य"],
+                correct: 2,
+                explanation: "महाकवि भास ने 13 प्रसिद्ध नाटकों की रचना की, जिनमें 'स्वप्नवासवदत्तम्' सर्वोत्कृष्ट है।"
+            },
+            {
+                question: "39. मृच्छकटिकं नाटकं कस्य अस्ति?",
+                options: ["शूद्रकस्य", "विशाखदत्तस्य", "भवभूतेः", "हर्षस्य"],
+                correct: 0,
+                explanation: "शूद्रक द्वारा रचित 'मृच्छकटिकम्' (मिट्टी की गाड़ी) संस्कृत साहित्य का सुप्रसिद्ध प्रकरण ग्रन्थ है।"
+            },
+            {
+                question: "40. मुद्राराक्षसं कस्य नाट्यग्रन्थः वर्तते?",
+                options: ["विशाखदत्तस्य", "भवभूतेः", "राजशेखरस्य", "श्रीहर्षस्य"],
+                correct: 0,
+                explanation: "मुद्राराक्षस विशाखदत्त द्वारा रचित एक विशुद्ध ऐतिहासिक और राजनीतिक नाटक है।"
+            },
+            {
+                question: "41. उत्तररामचरितं कस्य नाटकम् अस्ति?",
+                options: ["कालिदासस्य", "भवभूतेः", "भासस्य", "भट्टनारायणस्य"],
+                correct: 1,
+                explanation: "महाकवि भवभूति करुण रस के सर्वश्रेष्ठ कवि हैं, जिन्होंने 'उत्तररामचरितम्' की रचना की।"
+            },
+            {
+                question: "42. 'कविशिरोमणि' इत्युपाधिना कः विभूषितः?",
+                options: ["बाणभट्टः", "कालिदासः", "माघः", "दण्डी"],
+                correct: 1,
+                explanation: "कालिदास को उपमा सम्राट और सर्वश्रेष्ठ कवियों में अग्रणी माना जाता है।"
+            },
+            {
+                question: "43. अष्टाध्याय्यां कति अध्यायाः सन्ति?",
+                options: ["पञ्च", "षट्", "अष्ट", "दश"],
+                correct: 2,
+                explanation: "पाणिनि की प्रसिद्ध व्याकरण व्याकरण रचना 'अष्टाध्यायी' में कुल आठ (8) अध्याय हैं।"
+            },
+            {
+                question: "44. संस्कृतभाषायां कति स्वराः स्वीक्रियन्ते?",
+                options: ["नव", "एकादश", "त्रयोदश", "पञ्चदश"],
+                correct: 2,
+                explanation: "व्याकरण शास्त्र में सामान्यतः 13 प्रामाणिक स्वर संस्कृत वर्णमाला में स्वीकार किए जाते हैं।"
+            },
+            {
+                question: "45. कः वर्णः दन्तव्यः वर्तते?",
+                options: ["क", "च", "त", "प"],
+                correct: 2,
+                explanation: "सूत्र 'लृतुलसानां दन्ताः' के अनुसार 'त' वर्ग के वर्णों का उच्चारण स्थान दन्त है।"
+            },
+            {
+                question: "46. कः वर्णः ओष्ठ्यः वर्तते?",
+                options: ["त", "प", "ट", "च"],
+                correct: 1,
+                explanation: "सूत्र 'उपूपध्मानीयानामोष्ठौ' के अनुसार 'प' वर्ग का उच्चारण ओष्ठ (होंठ) की सहायता से होता है।"
+            },
+            {
+                question: "47. 'पित्रोः' इति पदे कः समासः?",
+                options: ["द्विगुः", "द्वन्द्वः", "बहुव्रीहिः", "अव्ययीभावः"],
+                correct: 1,
+                explanation: "'माता च पिता च = पितरौ (पित्रोः)' यह एकशेष द्वन्द्व समास का प्रसिद्ध उदाहरण है।"
+            },
+            {
+                question: "48. 'यथाशक्ति' इत्यत्र कः समासः वर्तते?",
+                options: ["तत्पुरुषः", "द्वन्द्वः", "अव्ययीभावः", "कर्मधारयः"],
+                correct: 2,
+                explanation: "'शक्तिम् अनतिक्रम्य = यथाशक्ति' यहाँ पूर्वपद अव्यय होने से अव्ययीभाव समास है।"
+            },
+            {
+                question: "49. 'राजपुरुषः' इत्यस्य समासविग्रहः कः?",
+                options: ["राज्ञः पुरुषः", "राजे पुरुषः", "राजाय पुरुषः", "राजम् पुरुषः"],
+                correct: 0,
+                explanation: "'राज्ञः पुरुषः = राजपुरुषः' यहाँ षष्ठी तत्पुरुष समास का सुन्दर उदाहरण है।"
+            },
+            {
+                question: "50. 'नीलोत्पलम्' इत्यत्र कः समासः?",
+                options: ["तत्पुरुषः", "कर्मधारयः", "द्विगुः", "बहुव्रीहिः"],
+                correct: 1,
+                explanation: "'नीलम् उत्पलम् = नीलोत्पलम्' विशेषण-विशेष्य सम्बन्ध होने के कारण यहाँ कर्मधारय समास है।"
+            },
+            {
+                question: "51. 'लम्बोदरः' इति पदे कः समासः वर्तते?",
+                options: ["तत्पुरुषः", "बहुव्रीहिः", "द्विगुः", "द्वन्द्वः"],
+                correct: 1,
+                explanation: "'लम्बम् उदरं यस्य सः (गणेशः)' यहाँ अन्यपद प्रधान होने से बहुव्रीहि समास है।"
+            },
+            {
+                question: "52. 'पञ्चवटी' इति पदे कः समासः अस्ति?",
+                options: ["द्विगुः", "कर्मधारयः", "तत्पुरुषः", "बहुव्रीहिः"],
+                correct: 0,
+                explanation: "प्रथम पद संख्यावाचक होने के कारण 'पञ्चानां वटानां समाहारः = पञ्चवटी' में द्विगु समास है।"
+            },
+            {
+                question: "53. 'इत्यादि' इत्यत्र का सन्धिः अस्ति?",
+                options: ["दीर्घः", "गुणः", "यण्", "वृद्धिः"],
+                correct: 2,
+                explanation: "इति + आदि = इत्यादि (इ के स्थान पर य्), यहाँ यण् सन्धि (इको यणचि) है।"
+            },
+            {
+                question: "54. 'सदैव' इत्यस्य सन्धिच्छेदः कः?",
+                options: ["सदा + एव", "सद् + एव", "सदा + इव", "सदो + एव"],
+                correct: 0,
+                explanation: "सदा + एव = सदैव (आ + ए = ऐ), यहाँ वृद्धि सन्धि (वृद्धिरेचि) का विधान है।"
+            },
+            {
+                question: "55. 'गङ्गोदकम्' इत्यत्र का सन्धिः?",
+                options: ["दीर्घः", "गुणः", "वृद्धिः", "अयादिः"],
+                correct: 1,
+                explanation: "गङ्गा + उदकम् = गङ्गोदकम् (आ + उ = ओ), यहाँ गुण सन्धि (आद्गुणः) होती है।"
+            },
+            {
+                question: "56. 'कवीन्द्रः' इति पदे का सन्धिः वर्तते?",
+                options: ["गुणः", "दीर्घः", "यण्", "अयादिः"],
+                correct: 1,
+                explanation: "कवि + इन्द्रः = कवीन्द्रः (इ + इ = ई), यहाँ अकः सवर्णे दीर्घः से दीर्घ सन्धि है।"
+            },
+            {
+                question: "57. 'पवनः' इत्यस्य सन्धिच्छेदः कः अस्ति?",
+                options: ["पौ + अनः", "पो + अनः", "प + वनः", "पव + नः"],
+                correct: 1,
+                explanation: "पो + अनः = पवनः (ओ के स्थान पर अव्), यहाँ अयादि सन्धि (एचोऽयवायावः) है।"
+            },
+            {
+                question: "58. 'नयनम्' इत्यस्य सन्धिच्छेदः कः?",
+                options: ["नै + अनम्", "ने + अनम्", "न + यनम्", "नय + नम्"],
+                correct: 1,
+                explanation: "ने + अनम् = नयनम् (ए के स्थान पर अय्), यहाँ अयादि सन्धि का नियम लागू होता है।"
+            },
+            {
+                question: "59. व्याकरणे कति कारकाणि मन्यन्ते?",
+                options: ["पञ्च", "षट्", "सप्त", "अष्ट"],
+                correct: 1,
+                explanation: "संस्कृत व्याकरण में क्रिया के साथ साक्षात् सम्बन्ध रखने वाले छह (6) कारकों को ही स्वीकार किया गया है।"
+            },
+            {
+                question: "60. सम्बोधने का विभक्तिः भवति?",
+                options: ["प्रथमा", "द्वितीया", "सप्तमी", "षष्ठी"],
+                correct: 0,
+                explanation: "'सम्बोधने च' सूत्र से सम्बोधन में प्रथमा विभक्ति का ही प्रयोग किया जाता है।"
+            },
+            {
+                question: "61. 'सह' इत्यर्थे का विभक्तिः प्रयुज्यते?",
+                options: ["द्वितीया", "तृतीया", "चतुर्थी", "पञ्चमी"],
+                correct: 1,
+                explanation: "'सहयुक्तेऽप्रधाने' सूत्र के अनुसार सह, साकम्, सार्धम् शब्दों के योग में तृतीया विभक्ति होती है।"
+            },
+            {
+                question: "62. 'नमः' इत्यस्य योगे का विभक्तिः भवति?",
+                options: ["द्वितीया", "तृतीया", "चतुर्थी", "पञ्चमी"],
+                correct: 2,
+                explanation: "'नमः स्वस्तिस्वाहास्वधाऽलंवषड्योगाच्च' सूत्र से नमः के योग में चतुर्थी विभक्ति होती है।"
+            },
+            {
+                question: "63. 'भीत्रार्थानां भयहेतुः' इत्यनेन का विभक्तिः भवति?",
+                options: ["तृतीया", "पञ्चमी", "सप्तमी", "द्वितीया"],
+                correct: 1,
+                explanation: "भय और रक्षा अर्थ वाली धातुओं के योग में भय के कारण में अपादान कारक (पञ्चमी विभक्ति) होती है।"
+            },
+            {
+                question: "64. 'पठितुम्' इत्यत्र कः प्रत्ययः वर्तते?",
+                options: ["तुमुन्", "क्त्वा", "ल्यप्", "क्त"],
+                correct: 0,
+                explanation: "पठ् धातु में के लिए (तुमुन्) प्रत्यय लगने पर 'पठितुम्' रूप सिद्ध होता है।"
+            },
+            {
+                question: "65. 'गत्वा' इति पदे कः प्रत्ययः अस्ति?",
+                options: ["क्त", "क्त्वा", "ल्यप्", "शत्रु"],
+                correct: 1,
+                explanation: "गम् धातु में पूर्वकालिक क्रिया का बोध कराने हेतु 'क्त्वा' प्रत्यय लगाने से 'गत्वा' बनता है।"
+            },
+            {
+                question: "66. 'पठितः' इति पदे कः प्रत्ययः प्रयुक्तः?",
+                options: ["क्त", "क्तवतु", "शतृ", "शानच्"],
+                correct: 0,
+                explanation: "पठ् धातु में भूतकाल कर्मवाच्य/भाववाच्य अर्थ में 'क्त' प्रत्यय लगने पर 'पठितः' रूप बनता है।"
+            },
+            {
+                question: "67. 'हसित्वा' इत्यत्र कः प्रत्ययः वर्तते?",
+                options: ["तुमुन्", "क्तवतु", "क्त्वा", "ल्यप्"],
+                correct: 2,
+                explanation: "हस् धातु में पूर्वकालिक क्रिया के लिए 'क्त्वा' प्रत्यय का योग होने पर 'हसित्वा' बनता है।"
+            },
+            {
+                question: "68. 'विहस्य' इत्यत्र कः प्रत्ययः वर्तते?",
+                options: ["क्त्वा", "ल्यप्", "तुमुन्", "तव्यत्"],
+                correct: 1,
+                explanation: "जब धातु से पूर्व उपसर्ग (वि) लगा हो, तो क्त्वा के स्थान पर 'ल्यप्' प्रत्यय प्रयुक्त होता है।"
+            },
+            {
+                question: "69. 'कर्तव्यम्' इत्यत्र कः प्रत्ययः प्रयुक्तः?",
+                options: ["तव्यत्", "अनीयर्", "यत्", "क्त"],
+                correct: 0,
+                explanation: "कृ धातु में योग्यता या चाहिए अर्थ में 'तव्यत्' प्रत्यय के संयोग से 'कर्तव्यम्' बनता है।"
+            },
+            {
+                question: "70. 'पठनीयम्' इत्यत्र कः प्रत्ययः अस्ति?",
+                options: ["तव्यत्", "अनीयर्", "ल्युट्", "घञ्"],
+                correct: 1,
+                explanation: "पठ् धातु के साथ चाहिए अर्थ में 'अनीयर्' प्रत्यय लगाने पर 'पठनीयम्' बनता है।"
+            },
+            {
+                question: "71. 'रामस्य' इति पदे का विभक्तिः वर्तते?",
+                options: ["प्रथमा", "तृतीया", "षष्ठी", "सप्तमी"],
+                correct: 2,
+                explanation: "'राम' अकारान्त पुल्लिङ्ग शब्द का षष्ठी विभक्ति एकवचन का रूप 'रामस्य' होता है।"
+            },
+            {
+                question: "72. 'लतायाम्' इति पदे का विभक्तिः अस्ति?",
+                options: ["पञ्चमी", "षष्ठी", "सप्तमी", "द्वितीया"],
+                correct: 2,
+                explanation: "'लता' आकारान्त स्त्रीलिङ्ग शब्द का सप्तमी विभक्ति एकवचन का रूप 'लतायाम्' बनता है।"
+            },
+            {
+                question: "73. 'फलम्' इति पदं कस्मिन् लिङ्गे अस्ति?",
+                options: ["पुल्लिङ्गे", "स्त्रीलिङ्गे", "नपुंसकलिङ्गे", "उभयलिङ्गे"],
+                correct: 2,
+                explanation: "'फल' शब्द संस्कृत व्याकरण के नियमों के अनुसार नित्य नपुंसकलिङ्ग शब्द है।"
+            },
+            {
+                question: "74. 'बालकैः' इति पदे वचनं किम् अस्ति?",
+                options: ["एकवचनम्", "द्विवचनम्", "बहुवचनम्", "द्विधा"],
+                correct: 2,
+                explanation: "बालक शब्द का तृतीया विभक्ति बहुवचन का रूप 'बालकैः' होता है।"
+            },
+            {
+                question: "75. 'मुनिः' इति शब्दः कः वर्तते?",
+                options: ["अकारान्तः", "इकारान्तः", "उकारान्तः", "ऋकारान्तः"],
+                correct: 1,
+                explanation: "'मुनि' शब्द के अन्त में 'इ' होने के कारण यह इकारान्त पुल्लिङ्ग शब्द है।"
+            },
+            {
+                question: "76. 'कवीनाम्' इति पदे का विभक्तिः वर्तते?",
+                options: ["षष्ठी", "सप्तमी", "पञ्चमी", "द्वितीया"],
+                correct: 0,
+                explanation: "'कवि' शब्द का षष्ठी विभक्ति बहुवचन का रूप 'कवीनाम्' (कवियों का) बनता है।"
+            },
+            {
+                question: "77. 'भवति' इति धातु रूपस्य मूल धातुः कः?",
+                options: ["भू", "भव्", "भा", "भृ"],
+                correct: 0,
+                explanation: "'भवति' क्रियापद की मूल धातु 'भू' (होना) है, जो भ्वादिगण की प्रतिनिधि धातु है।"
+            },
+            {
+                question: "78. 'अपठत्' इति रूपं कस्मिन् लकारे अस्ति?",
+                options: ["लट् लकारे", "लोट् लकारे", "लङ् लकारे", "लृट् लकारे"],
+                correct: 2,
+                explanation: "'अपठत्' पठ् धातु का लङ् लकार (भूतकाल) प्रथम पुरुष एकवचन का रूप है।"
+            },
+            {
+                question: "79. 'पठिष्यति' इत्यत्र कः लकारः वर्तते?",
+                options: ["लट् लकारः", "लृट् लकारः", "लोट् लकारः", "विधिलिङ्"],
+                correct: 1,
+                explanation: "'पठिष्यति' पठ् धातु का लृट् लकार (भविष्यत्काल) प्रथम पुरुष एकवचन रूप है।"
+            },
+            {
+                question: "80. 'पठतु' इति रूपं कस्य लकारस्य अस्ति?",
+                options: ["लट्", "लङ्", "लोट्", "लृट्"],
+                correct: 2,
+                explanation: "आज्ञा देने या प्रार्थना करने के अर्थ में लोट् लकार का प्रयोग होता है, जहाँ 'पठतु' प्रथम पुरुष एकवचन है।"
+            },
+            {
+                question: "81. 'पठेत्' इति रूपं कस्मिन् लारे भवति?",
+                options: ["लोट्", "विधिलिङ्", "लृट्", "लट्"],
+                correct: 1,
+                explanation: "चाहिए अर्थ में विधिलिङ् लकार का प्रयोग किया जाता है, जहाँ 'पठेत्' प्रथम पुरुष एकवचन है।"
+            },
+            {
+                question: "82. संस्कृत भाषायां कति उपसर्गाः सन्ति?",
+                options: ["विंशतिः (२०)", "द्वाविंशतिः (२२)", "त्रयोविंशतिः (२३)", "पञ्चविंशतिः (२५)"],
+                correct: 1,
+                explanation: "संस्कृत व्याकरण परम्परा में कुल 22 (द्वाविंशति) उपसर्गाः स्वीकार किये गये हैं।"
+            },
+            {
+                question: "83. 'अनुकरोति' इत्यत्र कः उपसर्गः अस्ति?",
+                options: ["अन्", "अनु", "करोति", "अ"],
+                correct: 1,
+                explanation: "'अनुकरोति' पद में 'कृ' धातु से पूर्व 'अनु' उपसर्ग जुड़ा हुआ है।"
+            },
+            {
+                question: "84. 'प्राचार्यः' इत्यत्र कः उपसर्गः अस्ति?",
+                options: ["प्रा", "प्र", "पर", "प्रति"],
+                correct: 1,
+                explanation: "'प्र + आचार्यः = प्राचार्यः' यहाँ 'प्र' उपसर्ग सन्धि नियमों के साथ जुड़ा हुआ है।"
+            },
+            {
+                question: "85. 'अत्र' इति पदं किमस्ति?",
+                options: ["संज्ञा", "सर्वनाम", "अव्ययम्", "विशेषणम्"],
+                correct: 2,
+                explanation: "'अत्र' (यहाँ) एक अव्यय पद है जिसके रूप में कभी कोई परिवर्तन (विकार) नहीं होता।"
+            },
+            {
+                question: "86. 'सहसा' इति अव्ययस्य अर्थः कः?",
+                options: ["धीरे-धीरे", "अचानक", "हमेशा", "वहाँ"],
+                correct: 1,
+                explanation: "संस्कृत अव्यय 'सहसा' का अर्थ 'अचानक' या 'बिना सोचे समझे' होता है।"
+            },
+            {
+                question: "87. 'सदा' इति अव्ययपदस्य अर्थः कः?",
+                options: ["सर्वदा/हमेशा", "कदापि", "यहाँ", "वहाँ"],
+                correct: 0,
+                explanation: "'सदा' अथवा 'सर्वदा' अव्यय का हिन्दी भाषा में अर्थ 'हमेशा' होता है।"
+            },
+            {
+                question: "88. अष्टाङ्गयोगस्य अन्तिमं सोपानं किम् अस्ति?",
+                options: ["ध्यानम्", "धारणा", "समाधिः", "प्रत्याहारः"],
+                correct: 2,
+                explanation: "पतंजलि योग दर्शन के अष्टांग योग का आठवां और अन्तिम चरम सोपान 'समाधि' है।"
+            },
+            {
+                question: "89. प्राणायामे 'रेचकः' इत्यस्य कः अर्थः?",
+                options: ["वायुपूरणम्", "वायुधारणम्", "वायुविरेचनम् (त्यागः)", "चित्तैकाग्रता"],
+                correct: 2,
+                explanation: "प्राणायाम के अन्तर्गत श्वास को बाहर छोड़ने की क्रिया को 'रेचक' कहा जाता है।"
+            },
+            {
+                question: "90. 'योगश्चित्तवृत्तिनिरोधः' कस्य दर्शनस्य मूलवाक्यम्?",
+                options: ["सांख्यदर्शनस्य", "योगदर्शनस्य", "न्यायदर्शनस्य", "मीमांसायाः"],
+                correct: 1,
+                explanation: "यह योग दर्शन का सबसे मुख्य सूत्र है जो चित्तवृत्तियों के निरोध को योग निरूपित करता है।"
+            },
+            {
+                question: "91. पतञ्जलिः कस्य व्याकरण ग्रन्थस्य व्याख्यां कृतवान्?",
+                options: ["अष्टाध्याय्याः (महाभाष्यम्)", "सिद्धान्तकौमुद्याः", "कादम्बर्याः", "मेघदूतस्य"],
+                correct: 0,
+                explanation: "महर्षि पतंजलि ने पाणिनि की अष्टाध्यायी पर प्रसिद्ध 'महाभाष्य' की रचना की है।"
+            },
+            {
+                question: "92. आदिकाव्यं किम् उच्यते?",
+                options: ["महाभारतम्", "रामायणम्", "रघुवंशम्", "ऋग्वेदः"],
+                correct: 1,
+                explanation: "वाल्मीकि कृत रामायण को लौकिक संस्कृत साहित्य का सर्वप्रथमतः आदिकाव्य माना जाता है।"
+            },
+            {
+                question: "93. वेदाङ्गानि कति सन्ति?",
+                options: ["चत्वारि", "पञ्च", "षट्", "अष्ट"],
+                correct: 2,
+                explanation: "वेदों के अंगों (वेदाङ्गों) की कुल संख्या छह (6) है: शिक्षा, कल्प, व्याकरण, निरुक्त, छन्द और ज्योतिष।"
+            },
+            {
+                question: "94. वेदाङ्गेषु 'मुखं' किम् उच्यते?",
+                options: ["ज्योतिषम्", "कल्पः", "व्याकरणम्", "निरुक्तम्"],
+                correct: 2,
+                explanation: "पारम्परिक श्लोक के अनुसार 'मुखं व्याकरणं स्मृतम्' अर्थात् व्याकरण को वेदों का मुख कहा जाता है।"
+            },
+            {
+                question: "95. 'रघुवंशम्' महाकाव्ये कति सर्गाः सन्ति?",
+                options: ["सप्तदश (१७)", "एकोनविंशतिः (१९)", "विंशतिः (२०)", "द्वाविंशतिः (२२)"],
+                correct: 1,
+                explanation: "कालिदास रचित सुप्रसिद्ध महाकाव्य 'रघुवंशम्' में कुल 19 (एकोनविंशति) सर्ग हैं।"
+            },
+            {
+                question: "96. 'कुमारसम्भवम्' महाकाव्ये कति सर्गाः सन्ति?",
+                options: ["पञ्चदश", "सप्तदश (१७)", "अष्टादश", "विंशतिः"],
+                correct: 1,
+                explanation: "कालिदास रचित महाकाव्य 'कुमारसम्भवम्' में कुल 17 सर्ग विद्यमान हैं।"
+            },
+            {
+                question: "97. बुद्धचरितस्य रचयिता कः?",
+                options: ["अश्वघोषः", "कालिदासः", "भारविः", "भासः"],
+                correct: 0,
+                explanation: "महाकवि अश्वघोष ने भगवान बुद्ध के जीवन चरित्र पर 'बुद्धचरितम्' महाकाव्य लिखा।"
+            },
+            {
+                question: "98. 'दशकुमारचरितम्' कस्य गद्यकाव्यम् अस्ति?",
+                options: ["सुबन्धोः", "बाणभट्टस्य", "दण्डिनः", "हर्षस्य"],
+                correct: 2,
+                explanation: "आचार्य दण्डी ने अद्भुत गद्य शैली में 'दशकुमारचरितम्' की रचना की है।"
+            },
+            {
+                question: "99. 'स्वस्ति' इत्यस्य योगे का विभक्तिः प्रयुज्यते?",
+                options: ["द्वितीया", "तृतीया", "चतुर्थी", "सप्तमी"],
+                correct: 2,
+                explanation: "नमः, स्वस्ति, स्वाहा, स्वधा के योग में सदैव चतुर्थी विभक्ति का प्रयोग होता है।"
+            },
+            {
+                question: "100. 'योगः चित्तवृत्तिनिरोधः' सूत्रे कति पदानि सन्ति?",
+                options: ["द्वे", "त्रीणि", "चत्वारि", "पञ्च"],
+                correct: 1,
+                explanation: "योगः, चित्तवृत्ति-निरोधः (अथवा विच्छेद करके देखें तो योगः, चित्तवृत्ति, निरोधः) पदों का समन्वय है।"
+            }
+        ];
+
+        // System Utility Clock Date Initializer
+        function updateLiveClock() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            
+            document.getElementById('header-date').innerText = now.toLocaleDateString('hi-IN', dateOptions);
+            document.getElementById('header-clock').innerHTML = `
+                <i class="fa-regular fa-clock text-xs text-cyan-400 animate-pulse"></i> 
+                ${now.toLocaleTimeString('en-US', { hour12: true })}
+            `;
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        // Canvas Cyber-Ambient Particles Engine
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * -0.6 - 0.1;
+                this.color = Math.random() > 0.5 ? 'rgba(0, 255, 255, 0.3)' : 'rgba(243, 243, 21, 0.2)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+                if (this.x < 0 || this.x > canvas.width) {
+                    this.speedX = -this.speedX;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            const count = Math.min(Math.floor(canvas.width / 15), 100);
+            for (let i = 0; i < count; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Session Controller Init Functions
+        function startQuizSession() {
+            const nameInp = document.getElementById('student-name').value.trim();
+            const rollInp = document.getElementById('student-roll').value.trim();
+            const schoolInp = document.getElementById('student-school').value.trim();
+
+            if (!nameInp || !rollInp || !schoolInp) {
+                const errBox = document.getElementById('registration-error');
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            // Bind values
+            currentStudent.name = nameInp;
+            currentStudent.roll = rollInp;
+            currentStudent.school = schoolInp;
+
+            // Update Header Display
+            document.getElementById('header-student-name').innerText = currentStudent.name;
+
+            // Generate Randomized Question Bank of exactly 15 questions out of 100
+            activeQuestionSet = getRandomSelection(QUESTION_DATABASE, 15);
+
+            // Hide Registration Popup & Reveal Quiz Terminal
+            document.getElementById('registration-panel').classList.add('hidden');
+            const quizPanel = document.getElementById('quiz-panel');
+            quizPanel.classList.remove('hidden');
+
+            currentIndex = 0;
+            correctAnswersCount = 0;
+            incorrectAnswersCount = 0;
+            
+            loadQuestion(currentIndex);
+        }
+
+        // Helper: Knuth Shuffle to pick random questions
+        function getRandomSelection(arr, size) {
+            let shuffled = [...arr];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled.slice(0, size);
+        }
+
+        // Render current index question onto DOM
+        function loadQuestion(index) {
+            userHasAnswered = false;
+            
+            // Progress Bar Update
+            const total = activeQuestionSet.length;
+            document.getElementById('current-index').innerText = index + 1;
+            document.getElementById('total-limit').innerText = total;
+            document.getElementById('current-score').innerText = correctAnswersCount;
+            
+            const progressPct = ((index) / total) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${progressPct}%`;
+
+            const currentQ = activeQuestionSet[index];
+            document.getElementById('question-text').innerText = currentQ.question;
+
+            // Reset option states
+            const grid = document.getElementById('options-grid');
+            const optionBtns = grid.querySelectorAll('.option-btn');
+            
+            optionBtns.forEach((btn, optIdx) => {
+                // Set text dynamically
+                const textSpan = document.getElementById(`option-${optIdx}-text`);
+                textSpan.innerText = currentQ.options[optIdx];
+
+                // Remove answer states
+                btn.className = "option-btn group bg-slate-900/90 border border-slate-800 hover:border-cyan-500/80 hover:shadow-cyan-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 hover:scale-[1.02] shadow-md focus:outline-none relative";
+                btn.disabled = false;
+
+                // Reset Status icons inside buttons
+                const marker = btn.querySelector('.status-marker');
+                marker.className = "status-marker shrink-0 w-6 h-6 rounded-full border border-slate-800 flex items-center justify-center text-xs";
+                marker.innerHTML = "";
+            });
+
+            // Hide Explanatory system drawer
+            const drawer = document.getElementById('explanation-drawer');
+            drawer.classList.add('hidden');
+            drawer.classList.remove('scale-100', 'opacity-100');
+            drawer.classList.add('scale-95', 'opacity-0');
+
+            // Reset Next Button
+            const nextBtn = document.getElementById('btn-next');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-gradient-to-r from-slate-800 to-slate-900 border border-slate-700 text-slate-500 cursor-not-allowed font-bold tracking-widest py-3.5 px-8 rounded-xl shadow-lg active:scale-95 transition-all duration-300 flex items-center space-x-3";
+        }
+
+        // Process Choice Selection
+        function handleOptionClick(selectedIdx) {
+            if (userHasAnswered) return;
+            userHasAnswered = true;
+
+            const currentQ = activeQuestionSet[currentIndex];
+            const correctIdx = currentQ.correct;
+
+            const grid = document.getElementById('options-grid');
+            const optionBtns = grid.querySelectorAll('.option-btn');
+
+            // Disable all options immediately to prevent double answering
+            optionBtns.forEach(btn => btn.disabled = true);
+
+            // Check correctness
+            if (selectedIdx === correctIdx) {
+                correctAnswersCount++;
+                playSfx('correct');
+                
+                // Highlight choice as neon green
+                const chosenBtn = optionBtns[selectedIdx];
+                chosenBtn.className = "option-btn group bg-emerald-950/90 border border-emerald-500 hover:border-emerald-400 hover:shadow-emerald-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 shadow-md relative cyber-glow";
+                
+                const marker = chosenBtn.querySelector('.status-marker');
+                marker.className = "status-marker shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow-glow shadow-emerald-500";
+                marker.innerHTML = "<i class='fa-solid fa-check'></i>";
+            } else {
+                incorrectAnswersCount++;
+                playSfx('wrong');
+
+                // Highlight selected as red
+                const selectedBtn = optionBtns[selectedIdx];
+                selectedBtn.className = "option-btn group bg-rose-950/90 border border-rose-500 hover:border-rose-400 hover:shadow-rose-950/60 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 shadow-md relative";
+                
+                const markerSelected = selectedBtn.querySelector('.status-marker');
+                markerSelected.className = "status-marker shrink-0 w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs";
+                markerSelected.innerHTML = "<i class='fa-solid fa-xmark'></i>";
+
+                // Highlight correct answer as neon green
+                const correctBtn = optionBtns[correctIdx];
+                correctBtn.className = "option-btn group bg-emerald-950/90 border border-emerald-500 p-4 md:p-6 rounded-xl flex items-center justify-between text-left transition-all duration-300 shadow-md relative cyber-glow";
+                
+                const markerCorrect = correctBtn.querySelector('.status-marker');
+                markerCorrect.className = "status-marker shrink-0 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs";
+                markerCorrect.innerHTML = "<i class='fa-solid fa-check'></i>";
+            }
+
+            // Load and reveal the explanation drawer
+            const explanationContent = document.getElementById('explanation-content');
+            explanationContent.innerText = currentQ.explanation;
+            
+            const drawer = document.getElementById('explanation-drawer');
+            drawer.classList.remove('hidden');
+            setTimeout(() => {
+                drawer.classList.remove('scale-95', 'opacity-0');
+                drawer.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            // Enable Next Question Button
+            const nextBtn = document.getElementById('btn-next');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white border border-cyan-400/30 cursor-pointer font-bold tracking-widest py-3.5 px-8 rounded-xl shadow-lg active:scale-95 transition-all duration-300 flex items-center space-x-3 hover:scale-[1.03] shadow-cyan-950/50";
+        }
+
+        // Navigation Controller
+        function loadNextQuestion() {
+            currentIndex++;
+            if (currentIndex < activeQuestionSet.length) {
+                loadQuestion(currentIndex);
+            } else {
+                displayFinalResults();
+            }
+        }
+
+        // ================= RESULTS COMPILER & STORAGE SYSTEM ================= -->
+        function displayFinalResults() {
+            // Hide Quiz Area & Display Results Panel
+            document.getElementById('quiz-panel').classList.add('hidden');
+            const resPanel = document.getElementById('results-panel');
+            resPanel.classList.remove('hidden');
+
+            // Force visual Progress Bar updates
+            document.getElementById('progress-bar-fill').style.width = `100%`;
+
+            // Compile Score Metrics
+            const totalQ = activeQuestionSet.length;
+            const percentage = Math.round((correctAnswersCount / totalQ) * 100);
+
+            // Determine status badge
+            let badgeText = "Needs Improvement";
+            let strokeColor = "#EF4444"; // Red
+            if (percentage >= 85) {
+                badgeText = "Excellent";
+                strokeColor = "#10B981"; // Green
+            } else if (percentage >= 65) {
+                badgeText = "Good";
+                strokeColor = "#00FFFF"; // Cyan
+            } else if (percentage >= 45) {
+                badgeText = "Average";
+                strokeColor = "#F3F315"; // Yellow
+            }
+
+            // Map values to DOM Elements
+            document.getElementById('res-student-name').innerText = currentStudent.name;
+            document.getElementById('res-student-roll').innerText = currentStudent.roll;
+            document.getElementById('res-student-school').innerText = currentStudent.school;
+            document.getElementById('res-correct').innerText = correctAnswersCount;
+            document.getElementById('res-wrong').innerText = incorrectAnswersCount;
+            document.getElementById('score-percentage').innerText = `${percentage}%`;
+            
+            const badgeEl = document.getElementById('performance-badge');
+            badgeEl.innerText = badgeText;
+            badgeEl.className = `text-[10px] uppercase tracking-wider font-bold mt-1 bg-slate-950 px-2 py-0.5 rounded border ${
+                badgeText === 'Excellent' ? 'border-emerald-500/30 text-emerald-400' :
+                badgeText === 'Good' ? 'border-cyan-500/30 text-cyan-400' :
+                badgeText === 'Average' ? 'border-yellow-500/30 text-yellow-400' : 'border-rose-500/30 text-rose-400'
+            }`;
+
+            // Adjust Circular SVG gauge fill
+            const circumference = 2 * Math.PI * 62; // ~389.55
+            const offset = circumference - (percentage / 100) * circumference;
+            const gaugeFill = document.getElementById('gauge-fill');
+            gaugeFill.setAttribute('stroke', strokeColor);
+            gaugeFill.style.strokeDashoffset = offset;
+
+            // Commit record directly into local master storage
+            commitRecordToMaster(percentage, badgeText);
+        }
+
+        // Local Storage Master Cumulative Logic
+        function commitRecordToMaster(percentage, status) {
+            let masterRecords = [];
+            const rawData = localStorage.getItem(STORAGE_KEY);
+            if (rawData) {
+                try {
+                    masterRecords = JSON.parse(rawData);
+                } catch (e) {
+                    masterRecords = [];
+                }
+            }
+
+            // Create modern structured dataset schema
+            const newRecord = {
+                id: masterRecords.length + 1,
+                name: currentStudent.name,
+                roll: currentStudent.roll,
+                school: currentStudent.school,
+                totalQuestions: activeQuestionSet.length,
+                correct: correctAnswersCount,
+                wrong: incorrectAnswersCount,
+                percentage: `${percentage}%`,
+                status: status,
+                date: new Date().toLocaleDateString('hi-IN'),
+                time: new Date().toLocaleTimeString('en-US')
+            };
+
+            // Add to array & re-save to maintain infinite historical consistency across runs
+            masterRecords.push(newRecord);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(masterRecords));
+
+            // Reload UI Master DB display tables
+            renderMasterTable(masterRecords);
+        }
+
+        function renderMasterTable(records) {
+            const tbody = document.getElementById('master-table-body');
+            tbody.innerHTML = '';
+            document.getElementById('master-count').innerText = records.length;
+
+            // Show latest attempts on top
+            const reversed = [...records].reverse();
+            reversed.forEach((rec, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/60 transition-colors";
+                tr.innerHTML = `
+                    <td class="p-2 border-r border-slate-900">${rec.id}</td>
+                    <td class="p-2 font-bold text-white max-w-[120px] truncate">${rec.name}</td>
+                    <td class="p-2 text-cyan-400">${rec.roll}</td>
+                    <td class="p-2 text-emerald-400">${rec.correct}/${rec.totalQuestions}</td>
+                    <td class="p-2 text-yellow-300 font-bold">${rec.percentage}</td>
+                    <td class="p-2 text-slate-400 text-[10px]">${rec.date}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ================= SHEETJS EXCEL CONSTRUCT WORKER ================= -->
+        function downloadMasterExcel() {
+            const rawData = localStorage.getItem(STORAGE_KEY);
+            let masterRecords = [];
+            if (rawData) {
+                try {
+                    masterRecords = JSON.parse(rawData);
+                } catch (e) {
+                    masterRecords = [];
+                }
+            }
+
+            if (masterRecords.length === 0) {
+                alert("Master Database is empty. Please complete at least one test iteration.");
+                return;
+            }
+
+            // Convert array schema to friendly layout for educators
+            const excelRows = masterRecords.map(rec => ({
+                "क्रमाङ्कः (ID)": rec.id,
+                "छात्रस्य नाम (Student Name)": rec.name,
+                "अनुक्रमाङ्कः (Roll Number)": rec.roll,
+                "विद्यालयस्य नाम (School Name)": rec.school,
+                "कुल प्रश्नः (Total Qs)": rec.totalQuestions,
+                "शुद्ध उत्तरम् (Correct Answers)": rec.correct,
+                "अशुद्ध उत्तरम् (Wrong Answers)": rec.wrong,
+                "प्रतिशतम् (Percentage)": rec.percentage,
+                "प्रदर्शनम् (Performance Status)": rec.status,
+                "परीक्षा दिनाङ्कः (Exam Date)": rec.date,
+                "समयः (Exam Time)": rec.time
+            }));
+
+            // SheetJS Core generation block
+            const worksheet = XLSX.utils.json_to_sheet(excelRows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Sanskrit Test Records");
+
+            // Define Auto Column Width Constraints
+            const maxVal = (col) => col.reduce((acc, val) => Math.max(acc, val ? val.toString().length : 0), 0);
+            worksheet['!cols'] = Object.keys(excelRows[0] || {}).map(key => ({
+                wch: Math.max(key.length + 5, 12)
+            }));
+
+            // Save Master Consolidated Database
+            XLSX.writeFile(workbook, "Sanskrit_Sita_School_Master_Records.xlsx");
+        }
+
+        // ================= JSpdf REPORT GENERATOR SYSTEM ================= -->
+        function generateIndividualPDF() {
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                const accentCyan = [0, 180, 216];
+                const neutralDark = [15, 23, 42];
+
+                // Outer decorative borders
+                doc.setDrawColor(accentCyan[0], accentCyan[1], accentCyan[2]);
+                doc.setLineWidth(1.5);
+                doc.rect(5, 5, 200, 287);
+                doc.setLineWidth(0.3);
+                doc.rect(7, 7, 196, 283);
+
+                // Top institution header branding
+                doc.setFillColor(neutralDark[0], neutralDark[1], neutralDark[2]);
+                doc.rect(10, 10, 190, 35, 'F');
+
+                doc.setTextColor(243, 243, 21); // Neon yellow
+                doc.setFontSize(16);
+                doc.text("R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU", 105, 20, { align: 'center' });
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(12);
+                doc.text("Sanskrit Academic Assessment System", 105, 28, { align: 'center' });
+                doc.setFontSize(10);
+                doc.setTextColor(0, 255, 255);
+                doc.text("TOPIC: \"YOGASYA VAISISHTYAM\" (yoga वैशिष्ट्यम्)", 105, 36, { align: 'center' });
+
+                // Divider line
+                doc.setDrawColor(243, 243, 21);
+                doc.setLineWidth(0.8);
+                doc.line(15, 50, 195, 50);
+
+                // Student Details Cards
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(12);
+                doc.setFont('Helvetica', 'bold');
+                doc.text("STUDENT PROFILE DETAILS / छात्रस्य विवरणम्", 15, 60);
+
+                doc.setFont('Helvetica', 'normal');
+                doc.setFontSize(11);
+                doc.text(`Student Name: ${currentStudent.name}`, 15, 70);
+                doc.text(`Roll Number: ${currentStudent.roll}`, 15, 78);
+                doc.text(`School: ${currentStudent.school}`, 15, 86);
+                doc.text(`Date & Time: ${new Date().toLocaleString('hi-IN')}`, 15, 94);
+
+                // Score metrics box styling
+                doc.setFillColor(248, 250, 252);
+                doc.setDrawColor(226, 232, 240);
+                doc.rect(15, 105, 180, 50, 'DF');
+
+                const totalQ = activeQuestionSet.length;
+                const percentage = Math.round((correctAnswersCount / totalQ) * 100);
+
+                doc.setTextColor(30, 41, 59);
+                doc.setFont('Helvetica', 'bold');
+                doc.setFontSize(13);
+                doc.text("ASSESSMENT METRICS", 20, 115);
+
+                doc.setFont('Helvetica', 'normal');
+                doc.setFontSize(11);
+                doc.text(`Total Questions Answered: ${totalQ}`, 20, 125);
+                doc.text(`Correct Answers: ${correctAnswersCount}`, 20, 133);
+                doc.text(`Wrong Answers: ${incorrectAnswersCount}`, 20, 141);
+
+                // Large Percentage Display
+                doc.setFillColor(30, 41, 59);
+                doc.rect(130, 110, 55, 40, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFont('Helvetica', 'bold');
+                doc.setFontSize(22);
+                doc.text(`${percentage}%`, 157, 130, { align: 'center' });
+                doc.setFontSize(9);
+                doc.setTextColor(0, 255, 255);
+                doc.text("FINAL GRADE SCORE", 157, 142, { align: 'center' });
+
+                // Question by Question breakdown
+                doc.setTextColor(0, 0, 0);
+                doc.setFont('Helvetica', 'bold');
+                doc.setFontSize(12);
+                doc.text("ACADEMIC PERFORMANCE ASSESSMENT BRIEF", 15, 170);
+
+                doc.setFont('Helvetica', 'normal');
+                doc.setFontSize(11);
+                let evaluationComment = "";
+                if (percentage >= 85) {
+                    evaluationComment = "Excellent capability. Exhibits absolute profound mastery over Sanskrit structure.";
+                } else if (percentage >= 65) {
+                    evaluationComment = "Good performance. Exhibits sound understanding of linguistic principles.";
+                } else if (percentage >= 45) {
+                    evaluationComment = "Average comprehension. Additional study of Sanskrit is advised.";
+                } else {
+                    evaluationComment = "Immediate focused coaching in Sanskrit grammar is strongly recommended.";
+                }
+
+                // Render dynamic multi-line comment text block nicely
+                const splitComment = doc.splitTextToSize(evaluationComment, 175);
+                doc.text(splitComment, 15, 180);
+
+                // Footer security check code details
+                doc.setDrawColor(226, 232, 240);
+                doc.line(15, 230, 195, 230);
+                doc.setFontSize(9);
+                doc.setTextColor(100, 116, 139);
+                doc.text("Generated by R.K. SITA +2 HIGH SCHOOL Systems Verification Portal.", 15, 240);
+                doc.text("Authorized Examiner: DR. RAJ KUMAR", 15, 246);
+                doc.text(`Unique Verification Key: SITA-${currentStudent.roll}-${Date.now().toString().slice(-6)}`, 15, 252);
+
+                // PDF Save Activation
+                doc.save(`Sanskrit_Sita_School_Result_${currentStudent.name.replace(/\s+/g, '_')}.pdf`);
+            } catch (err) {
+                console.error("PDF generation experienced rendering fault:", err);
+                alert("Error during PDF generation. Please check form parameters.");
+            }
+        }
+
+        // ================= DYNAMIC EMAIL CLIENT BACKUP SYSTEM ================= -->
+        function dispatchEmailBackup() {
+            const totalQ = activeQuestionSet.length;
+            const percentage = Math.round((correctAnswersCount / totalQ) * 100);
+            
+            // Build absolute email schema body parameters
+            const recipient = "sitahighschoolpalamu@gmail.com";
+            const subject = encodeURIComponent(`Student Quiz Test Backup Report - ${currentStudent.name} (Roll: ${currentStudent.roll})`);
+            
+            const body = encodeURIComponent(
+                `प्रिय आदरणीय प्रशासक,\n\n` +
+                `छात्र संस्कृत परीक्षा परिणाम विवरण निम्नलिखित है:\n\n` +
+                `--------------------------------------------------\n` +
+                `संस्था: R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU\n` +
+                `शिक्षक / परीक्षक: DR. RAJ KUMAR\n` +
+                `--------------------------------------------------\n` +
+                `छात्रस्य नाम (Student Name): ${currentStudent.name}\n` +
+                `अनुक्रमाङ्कः (Roll Number): ${currentStudent.roll}\n` +
+                `विद्यालयः (School Name): ${currentStudent.school}\n` +
+                `कुल प्रश्नाः (Total Qs): ${totalQ}\n` +
+                `शुद्धम् (Correct Answers): ${correctAnswersCount}\n` +
+                `अशुद्धम् (Wrong Answers): ${incorrectAnswersCount}\n` +
+                `प्रतिशतम् (Percentage Score): ${percentage}%\n` +
+                `दिनाङ्कः (Exam Date): ${new Date().toLocaleDateString('hi-IN')}\n` +
+                `समयः (Exam Time): ${new Date().toLocaleTimeString('en-US')}\n` +
+                `--------------------------------------------------\n\n` +
+                `कृपया इस ईमेल के साथ परीक्षा प्रणाली द्वारा डाउनलोड किए गए PDF रिपोर्ट को संलग्न करें।\n\n` +
+                `सादर धन्यवाद,\n` +
+                `${currentStudent.name}`
+            );
+
+            // Open user's system mail client directly
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        }
+
+        // Restart Quiz Terminal Loop Handler
+        function restartQuiz() {
+            // Reveal Registration Modal
+            document.getElementById('results-panel').classList.add('hidden');
+            document.getElementById('quiz-panel').classList.add('hidden');
+            document.getElementById('registration-panel').classList.remove('hidden');
+
+            // Reset inputs
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-roll').value = '';
+            document.getElementById('registration-error').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
