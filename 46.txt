@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कक्षा-12 — संस्कृत शाश्वती द्वितीयभागः | Interactive Quiz & Student Management System</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron, Rajdhani, Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Orbitron:wght@600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- SheetJS (xlsx) Library for Master Excel Record Management -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF Library for Automated PDF Report Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root {
+            --neon-yellow: #ffe600;
+            --neon-cyan: #00f3ff;
+            --electric-blue: #2563eb;
+            --neon-green: #00ff66;
+            --dark-green: #064e3b;
+            --neon-red: #ff003c;
+            --dark-red: #7f1d1d;
+            --deep-navy: #040714;
+            --deep-purple: #1e0936;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Rajdhani', sans-serif;
+            background: radial-gradient(circle at 50% 20%, #1a0b3b 0%, #070b24 45%, #020308 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Cyber Grid Background Overlay */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating Particles Canvas */
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Decorative Glowing Stage Lights at Bottom */
+        .stage-lights-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 160px;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .stage-beam {
+            position: absolute;
+            bottom: -20px;
+            width: 180px;
+            height: 280px;
+            background: linear-gradient(to top, rgba(0, 243, 255, 0.22), transparent);
+            clip-path: polygon(35% 100%, 65% 100%, 100% 0%, 0% 0%);
+            transform-origin: bottom center;
+            animation: sweepLight 7s ease-in-out infinite alternate;
+        }
+
+        .stage-beam:nth-child(1) { left: 10%; background: linear-gradient(to top, rgba(0, 243, 255, 0.2), transparent); animation-delay: 0s; }
+        .stage-beam:nth-child(2) { left: 35%; background: linear-gradient(to top, rgba(255, 230, 0, 0.14), transparent); animation-delay: -2s; }
+        .stage-beam:nth-child(3) { right: 35%; background: linear-gradient(to top, rgba(168, 85, 247, 0.22), transparent); animation-delay: -4s; }
+        .stage-beam:nth-child(4) { right: 10%; background: linear-gradient(to top, rgba(0, 243, 255, 0.2), transparent); animation-delay: -1s; }
+
+        @keyframes sweepLight {
+            0% { transform: rotate(-22deg) scaleY(0.95); opacity: 0.5; }
+            100% { transform: rotate(22deg) scaleY(1.1); opacity: 0.95; }
+        }
+
+        /* Glassmorphism Base */
+        .glass-panel {
+            background: rgba(10, 15, 38, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(0, 243, 255, 0.08);
+        }
+
+        /* Sticky Premium Header */
+        .premium-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            padding-top: 14px;
+            padding-bottom: 14px;
+            background: linear-gradient(90deg, rgba(4, 7, 20, 0.92) 0%, rgba(30, 9, 54, 0.9) 50%, rgba(4, 7, 20, 0.92) 100%);
+            backdrop-filter: blur(18px);
+            border-bottom: 2px solid rgba(0, 243, 255, 0.5);
+            box-shadow: 0 4px 25px rgba(0, 243, 255, 0.25);
+        }
+
+        /* 3D Embossed Neon Yellow Header Typography */
+        .header-title-3d {
+            color: #ffe600;
+            font-weight: 800;
+            text-shadow: 
+                0 1px 0 #b8a300,
+                0 2px 0 #8f7e00,
+                0 3px 0 #594e00,
+                0 4px 8px rgba(0, 0, 0, 0.9),
+                0 0 14px rgba(255, 230, 0, 0.8),
+                0 0 28px rgba(255, 230, 0, 0.45);
+            letter-spacing: 0.02em;
+        }
+
+        /* Digital Clock & Date Neon Cyan Style */
+        .digital-clock-box {
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            color: #00f3ff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.85), 0 0 20px rgba(0, 243, 255, 0.4);
+            border: 1px solid rgba(0, 243, 255, 0.45);
+            background: rgba(0, 243, 255, 0.07);
+            box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.15);
+        }
+
+        /* Animated Pulse Border Container */
+        .quiz-main-card {
+            position: relative;
+            border-radius: 1.25rem;
+            animation: borderPulse 3.5s infinite alternate;
+        }
+
+        @keyframes borderPulse {
+            0% {
+                border-color: rgba(0, 243, 255, 0.45);
+                box-shadow: 0 0 25px rgba(0, 243, 255, 0.2), inset 0 0 18px rgba(37, 99, 235, 0.15);
+            }
+            100% {
+                border-color: rgba(255, 230, 0, 0.65);
+                box-shadow: 0 0 35px rgba(0, 243, 255, 0.38), 0 0 15px rgba(255, 230, 0, 0.25), inset 0 0 22px rgba(168, 85, 247, 0.2);
+            }
+        }
+
+        /* Question Box */
+        .question-box {
+            background: linear-gradient(135deg, rgba(15, 23, 58, 0.88), rgba(34, 12, 66, 0.85));
+            border: 2px solid rgba(0, 243, 255, 0.6);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.25), inset 0 0 15px rgba(0, 243, 255, 0.12);
+            animation: questionGlow 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes questionGlow {
+            0% { box-shadow: 0 0 16px rgba(0, 243, 255, 0.22); }
+            100% { box-shadow: 0 0 28px rgba(0, 243, 255, 0.48); }
+        }
+
+        /* MANDATORY STRICT 2x2 OPTION GRID */
+        .options-grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .options-grid-2x2 {
+                gap: 1.25rem;
+            }
+        }
+
+        /* Glossy 3D Option Button */
+        .option-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 74px;
+            padding: 0.9rem 1rem;
+            border-radius: 0.9rem;
+            background: linear-gradient(145deg, rgba(22, 34, 78, 0.92), rgba(10, 16, 42, 0.96));
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 
+                0 6px 0 rgba(4, 9, 28, 0.95),
+                0 10px 20px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            color: #f8fafc;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.55s ease;
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            left: 160%;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.015);
+            border-color: #00f3ff;
+            box-shadow: 
+                0 8px 0 rgba(4, 9, 28, 0.95),
+                0 0 22px rgba(0, 243, 255, 0.55),
+                inset 0 1px 2px rgba(255, 255, 255, 0.4);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px) scale(0.99);
+            box-shadow: 0 2px 0 rgba(4, 9, 28, 0.95), 0 0 12px rgba(0, 243, 255, 0.4);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        /* Option Badge (A, B, C, D) */
+        .option-badge {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 0.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, #2563eb, #00f3ff);
+            color: #030712;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+            margin-right: 0.75rem;
+        }
+
+        /* Correct Option State */
+        .option-correct {
+            background: linear-gradient(145deg, #065f46, #022c22) !important;
+            border-color: #00ff66 !important;
+            box-shadow: 
+                0 5px 0 #011c16,
+                0 0 28px rgba(0, 255, 102, 0.8),
+                inset 0 0 16px rgba(0, 255, 102, 0.35) !important;
+            animation: popSuccess 0.45s ease;
+        }
+
+        .option-correct .option-badge {
+            background: #00ff66 !important;
+            color: #022c22 !important;
+            box-shadow: 0 0 14px #00ff66 !important;
+        }
+
+        @keyframes popSuccess {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.035); }
+            100% { transform: scale(1); }
+        }
+
+        /* Wrong Option State */
+        .option-wrong {
+            background: linear-gradient(145deg, #7f1d1d, #3b0707) !important;
+            border-color: #ff003c !important;
+            box-shadow: 
+                0 5px 0 #240303,
+                0 0 28px rgba(255, 0, 60, 0.8),
+                inset 0 0 16px rgba(255, 0, 60, 0.35) !important;
+            animation: shakeWrong 0.42s ease;
+        }
+
+        .option-wrong .option-badge {
+            background: #ff003c !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 14px #ff003c !important;
+        }
+
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        /* Neon Buttons (Primary / 3D) */
+        .cyber-btn-primary {
+            background: linear-gradient(135deg, #00f3ff 0%, #2563eb 100%);
+            color: #030712;
+            font-weight: 800;
+            border: 1px solid #ffffff80;
+            box-shadow: 0 5px 0 #1e3a8a, 0 0 20px rgba(0, 243, 255, 0.65);
+            transition: all 0.2s ease;
+        }
+
+        .cyber-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #1e3a8a, 0 0 30px rgba(0, 243, 255, 0.95);
+        }
+
+        .cyber-btn-primary:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #1e3a8a, 0 0 15px rgba(0, 243, 255, 0.6);
+        }
+
+        .cyber-btn-yellow {
+            background: linear-gradient(135deg, #ffe600 0%, #f59e0b 100%);
+            color: #090d16;
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 5px 0 #78350f, 0 0 22px rgba(255, 230, 0, 0.65);
+            transition: all 0.2s ease;
+        }
+
+        .cyber-btn-yellow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #78350f, 0 0 32px rgba(255, 230, 0, 0.95);
+        }
+
+        .cyber-btn-yellow:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #78350f;
+        }
+
+        /* Fade In Animation */
+        .fade-in-up {
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Input Styling */
+        .cyber-input {
+            background: rgba(5, 10, 28, 0.85);
+            border: 1.5px solid rgba(0, 243, 255, 0.45);
+            color: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .cyber-input:focus {
+            outline: none;
+            border-color: #ffe600;
+            box-shadow: 0 0 18px rgba(255, 230, 0, 0.45);
+        }
+
+        /* Circular SVG Progress */
+        .circle-progress-ring {
+            transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Ambient Cyber Background Layers -->
+    <div class="cyber-grid"></div>
+    <canvas id="particles-canvas"></canvas>
+    <div class="stage-lights-container">
+        <div class="stage-beam"></div>
+        <div class="stage-beam"></div>
+        <div class="stage-beam"></div>
+        <div class="stage-beam"></div>
+    </div>
+
+    <!-- STICKY FULL-WIDTH PREMIUM HEADER -->
+    <header class="premium-header w-full px-4 sm:px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            <!-- LEFT SIDE: 3D Embossed Neon Yellow Title -->
+            <div class="text-center md:text-left">
+                <h1 class="header-title-3d text-lg sm:text-xl md:text-2xl lg:text-[26px] leading-snug">
+                    कक्षा-12 — संस्कृत शाश्वती द्वितीयभागः पाठः — “योगस्य वैशिष्ट्यम्”
+                </h1>
+                <p class="text-[11px] sm:text-xs text-cyan-300/90 tracking-wider font-semibold mt-0.5">
+                    R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU • INTERACTIVE ASSESSMENT PORTAL
+                </p>
+            </div>
+
+            <!-- RIGHT SIDE: Live Date & Digital Clock -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="digital-clock-box px-3.5 py-2 rounded-xl flex flex-col items-center md:items-end">
+                    <div id="live-date" class="text-xs sm:text-sm font-bold tracking-wider text-yellow-300">
+                        LOADING DATE...
+                    </div>
+                    <div id="live-clock" class="text-sm sm:text-base font-black tracking-widest text-cyan-300">
+                        00:00:00
+                    </div>
+                </div>
+                <!-- Sound Toggle Button -->
+                <button id="sound-toggle-btn" type="button" title="Toggle Sound Effects"
+                    class="p-2.5 rounded-xl glass-panel border border-cyan-400/50 text-cyan-300 hover:text-yellow-300 hover:border-yellow-300 transition">
+                    <svg id="sound-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="sound-icon-off" class="w-5 h-5 hidden text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT STAGE -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-5 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. STUDENT REGISTRATION POPUP MODAL (BEFORE QUIZ STARTS)  -->
+        <!-- ========================================================= -->
+        <section id="registration-modal" class="w-full max-w-xl glass-panel quiz-main-card p-6 sm:p-8 fade-in-up">
+            <div class="text-center mb-6">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-widest uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 mb-3">
+                    STUDENT VERIFICATION PORTAL
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-yellow-300 drop-shadow-[0_0_12px_rgba(255,230,0,0.6)]">
+                    छात्र पंजीकरण (Student Registration)
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                    परीक्षा प्रारंभ करने से पहले कृपया अपना विवरण अनिवार्य रूप से भरें
+                </p>
+            </div>
+
+            <form id="student-form" novalidate class="space-y-4">
+                <!-- Student Name -->
+                <div>
+                    <label for="student-name" class="block text-sm font-bold text-cyan-300 mb-1.5">
+                        छात्र / छात्रा का नाम (Student Name) <span class="text-red-400">*</span>
+                    </label>
+                    <input type="text" id="student-name" placeholder="उदाहरण: राहुल कुमार शर्मा"
+                        class="cyber-input w-full px-4 py-3 rounded-xl text-base font-medium" required>
+                    <p id="err-name" class="hidden text-xs font-semibold text-red-400 mt-1 flex items-center gap-1">
+                        <span>⚠</span> कृपया छात्र का पूरा नाम दर्ज करें।
+                    </p>
+                </div>
+
+                <!-- Roll Number -->
+                <div>
+                    <label for="student-roll" class="block text-sm font-bold text-cyan-300 mb-1.5">
+                        क्रमांक (Roll Number) <span class="text-red-400">*</span>
+                    </label>
+                    <input type="text" id="student-roll" placeholder="उदाहरण: 12045"
+                        class="cyber-input w-full px-4 py-3 rounded-xl text-base font-medium" required>
+                    <p id="err-roll" class="hidden text-xs font-semibold text-red-400 mt-1 flex items-center gap-1">
+                        <span>⚠</span> कृपया अपना क्रमांक (Roll Number) दर्ज करें।
+                    </p>
+                </div>
+
+                <!-- School Name -->
+                <div>
+                    <label for="student-school" class="block text-sm font-bold text-cyan-300 mb-1.5">
+                        विद्यालय का नाम (School Name) <span class="text-red-400">*</span>
+                    </label>
+                    <input type="text" id="student-school" value="R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU"
+                        placeholder="विद्यालय का नाम दर्ज करें"
+                        class="cyber-input w-full px-4 py-3 rounded-xl text-base font-medium" required>
+                    <p id="err-school" class="hidden text-xs font-semibold text-red-400 mt-1 flex items-center gap-1">
+                        <span>⚠</span> कृपया विद्यालय का नाम दर्ज करें।
+                    </p>
+                </div>
+
+                <!-- Master Excel Database Status Bar -->
+                <div class="p-3 rounded-xl bg-blue-950/50 border border-cyan-500/30 flex items-center justify-between text-xs">
+                    <span class="text-cyan-300 font-semibold">
+                        📊 Master Excel Records Stored: <strong id="master-record-count" class="text-yellow-300">0</strong>
+                    </span>
+                    <button type="button" id="download-master-excel-btn"
+                        class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 hover:bg-emerald-500/30 font-bold transition">
+                        ⬇ Download Master Excel
+                    </button>
+                </div>
+
+                <!-- Start Quiz Button -->
+                <div class="pt-2">
+                    <button type="submit"
+                        class="cyber-btn-yellow w-full py-3.5 px-6 rounded-xl text-base sm:text-lg tracking-wide uppercase flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🚀 Start Interactive Quiz</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. MAIN INTERACTIVE QUIZ CONTAINER                        -->
+        <!-- ========================================================= -->
+        <section id="quiz-screen" class="hidden w-full max-w-4xl glass-panel quiz-main-card p-5 sm:p-8 fade-in-up">
+            <!-- Top Student Info & Progress Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-cyan-500/30 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 text-cyan-200 font-semibold">
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300">
+                        👤 <span id="display-student-name">Student</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200">
+                        Roll: <strong id="display-student-roll" class="text-yellow-300">--</strong>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-lg bg-yellow-400/15 border border-yellow-400/50 text-yellow-300 font-bold">
+                        प्रश्न: <span id="question-counter">1 / 5</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold">
+                        Score: <span id="live-score">0</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Animated Quiz Progress Track -->
+            <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden border border-cyan-500/30 mb-6">
+                <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-yellow-300 transition-all duration-500" style="width: 20%;"></div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="question-box rounded-2xl p-5 sm:p-7 mb-6">
+                <div class="flex items-start gap-3 sm:gap-4">
+                    <span id="question-serial-badge"
+                        class="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-yellow-300 to-amber-500 text-slate-950 font-black font-['Orbitron'] text-lg sm:text-xl flex items-center justify-center shadow-[0_0_15px_rgba(255,230,0,0.75)]">
+                        1
+                    </span>
+                    <h2 id="question-text" class="text-xl sm:text-2xl md:text-[26px] font-bold text-white leading-relaxed">
+                        प्रश्न लोड हो रहा है...
+                    </h2>
+                </div>
+            </div>
+
+            <!-- MANDATORY STRICT 2x2 OPTION GRID -->
+            <div id="options-container" class="options-grid-2x2 mb-6">
+                <!-- Row 1: Option A | Option B -->
+                <!-- Row 2: Option C | Option D -->
+            </div>
+
+            <!-- Explanation Box & Next Question Controls -->
+            <div id="explanation-panel" class="hidden fade-in-up rounded-2xl p-4 sm:p-5 bg-cyan-950/60 border border-cyan-400/60 shadow-[0_0_22px_rgba(0,243,255,0.25)] mb-4">
+                <div class="flex items-start gap-3">
+                    <div class="text-2xl">💡</div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span id="feedback-badge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md">
+                                व्याख्या (Explanation)
+                            </span>
+                            <span id="auto-next-timer" class="text-xs font-mono text-yellow-300"></span>
+                        </div>
+                        <p id="explanation-text" class="text-cyan-200 text-sm sm:text-base font-medium leading-relaxed drop-shadow-[0_0_8px_rgba(0,243,255,0.5)]">
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end">
+                    <button id="next-question-btn" type="button"
+                        class="cyber-btn-primary px-6 py-2.5 rounded-xl text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                        <span id="next-btn-label">Next Question ➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. PREMIUM RESULT SCREEN                                  -->
+        <!-- ========================================================= -->
+        <section id="result-screen" class="hidden w-full max-w-4xl glass-panel quiz-main-card p-6 sm:p-9 fade-in-up">
+            <div class="text-center mb-6">
+                <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold tracking-widest uppercase bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 mb-2">
+                    ASSESSMENT COMPLETED • OFFICIAL REPORT
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white drop-shadow-[0_0_15px_rgba(0,243,255,0.7)]">
+                    परीक्षा परिणाम (Quiz Result)
+                </h2>
+                <p id="result-student-banner" class="text-sm sm:text-base text-cyan-300 font-semibold mt-1"></p>
+            </div>
+
+            <!-- Circular Performance Meter & Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center mb-6">
+                <!-- Circular Meter -->
+                <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-950/60 border border-cyan-500/35">
+                    <div class="relative w-40 h-40 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+                            <circle id="result-circle-bar" class="circle-progress-ring" cx="60" cy="60" r="50" fill="none"
+                                stroke="#00f3ff" stroke-width="10" stroke-linecap="round"
+                                stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="result-percentage-big" class="font-['Orbitron'] text-3xl font-black text-yellow-300 drop-shadow-[0_0_10px_rgba(255,230,0,0.8)]">
+                                0%
+                            </span>
+                            <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Score</span>
+                        </div>
+                    </div>
+                    <div id="performance-title-badge" class="mt-3 px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide bg-cyan-500/20 text-cyan-300 border border-cyan-400/50">
+                        Excellent
+                    </div>
+                </div>
+
+                <!-- Detailed Numeric Cards -->
+                <div class="md:col-span-2 grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="p-4 rounded-2xl bg-blue-950/50 border border-blue-400/40">
+                        <div class="text-xs text-blue-300 font-bold uppercase">Total Questions</div>
+                        <div id="res-total" class="font-['Orbitron'] text-2xl sm:text-3xl font-black text-white mt-1">5</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-400/50">
+                        <div class="text-xs text-emerald-300 font-bold uppercase">Correct Answers</div>
+                        <div id="res-correct" class="font-['Orbitron'] text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-red-950/50 border border-red-400/50">
+                        <div class="text-xs text-red-300 font-bold uppercase">Wrong Answers</div>
+                        <div id="res-wrong" class="font-['Orbitron'] text-2xl sm:text-3xl font-black text-red-400 mt-1">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-purple-950/50 border border-purple-400/50">
+                        <div class="text-xs text-purple-300 font-bold uppercase">Performance Status</div>
+                        <div id="res-status" class="text-lg sm:text-xl font-extrabold text-yellow-300 mt-1.5">Excellent</div>
+                    </div>
+
+                    <!-- Animated Neon Linear Progress Bar -->
+                    <div class="col-span-2 p-4 rounded-2xl bg-slate-950/70 border border-cyan-500/35">
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-cyan-300">OVERALL ACCURACY METER</span>
+                            <span id="res-bar-label" class="text-yellow-300">0%</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-cyan-400/40">
+                            <div id="res-linear-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-yellow-300 shadow-[0_0_15px_#00f3ff] transition-all duration-1000" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automated Excel, PDF & Email Backup Status Notification -->
+            <div id="automation-status-box" class="mb-6 p-4 rounded-2xl bg-emerald-950/45 border border-emerald-400/50 text-xs sm:text-sm space-y-1.5">
+                <div class="font-bold text-emerald-300 flex items-center gap-2">
+                    <span>✅ Master Excel Database Updated!</span>
+                    <span class="text-yellow-300">(Total Master Records: <span id="res-master-count">1</span>)</span>
+                </div>
+                <div class="text-cyan-200">
+                    📄 Student PDF Result Report generated & Email Backup draft prepared for: 
+                    <strong class="text-yellow-300 underline">sitahighschoolpalamu@gmail.com</strong>
+                </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <button id="btn-download-excel" type="button"
+                    class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600/80 hover:bg-emerald-500 text-white border border-emerald-300/60 shadow-[0_0_16px_rgba(16,185,129,0.5)] transition cursor-pointer">
+                    📊 Master Excel (.xlsx)
+                </button>
+                <button id="btn-download-pdf" type="button"
+                    class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-blue-600/80 hover:bg-blue-500 text-white border border-blue-300/60 shadow-[0_0_16px_rgba(59,130,246,0.5)] transition cursor-pointer">
+                    📄 Download PDF Report
+                </button>
+                <button id="btn-email-backup" type="button"
+                    class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-purple-600/80 hover:bg-purple-500 text-white border border-purple-300/60 shadow-[0_0_16px_rgba(168,85,247,0.5)] transition cursor-pointer">
+                    📧 Send Email Backup
+                </button>
+                <button id="btn-restart-quiz" type="button"
+                    class="cyber-btn-yellow py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider cursor-pointer">
+                    🔄 Restart Quiz
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH MANDATORY COPYRIGHT -->
+    <footer class="relative z-10 w-full py-3.5 px-4 text-center border-t border-cyan-500/25 bg-slate-950/80 backdrop-blur-md">
+        <p class="text-xs sm:text-sm font-bold tracking-wider text-cyan-300 drop-shadow-[0_0_8px_rgba(0,243,255,0.5)]">
+            Copyright © DR. RAJ KUMAR | R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU
+        </p>
+    </footer>
+
+    <!-- Toast Notification Banner (Non-intrusive replacement for alert) -->
+    <div id="toast-banner" class="fixed bottom-16 right-4 z-50 max-w-sm px-4 py-3 rounded-xl glass-panel border border-yellow-400/70 text-yellow-200 text-xs sm:text-sm font-semibold shadow-2xl hidden fade-in-up">
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. QUESTION DATABASE (WITH EXACT PROVIDED QUESTIONS + EXPLANATIONS)
+           ========================================================================== */
+        const QUESTION_BANK = [
+            {
+                question: "रामायण के रचयिता कौन हैं?",
+                options: [
+                    "महर्षि वेदव्यास",
+                    "महर्षि वाल्मीकि",
+                    "महर्षि वशिष्ठ",
+                    "महर्षि विश्वामित्र"
+                ],
+                correctIndex: 1,
+                explanation: "आदिकवि महर्षि वाल्मीकि ने संस्कृत महाकाव्य 'रामायण' की रचना की थी, जिसमें 24,000 श्लोक हैं।"
+            },
+            {
+                question: "भगवान श्रीराम के पिता का नाम क्या था?",
+                options: [
+                    "जनक",
+                    "दशरथ",
+                    "भरत",
+                    "शान्तनु"
+                ],
+                correctIndex: 1,
+                explanation: "भगवान श्रीराम अयोध्या के सूर्यवंशी चक्रवर्ती महाराज दशरथ और माता कौशल्या के ज्येष्ठ पुत्र थे।"
+            },
+            {
+                question: "माता सीता के पिता कौन थे?",
+                options: [
+                    "राजा दशरथ",
+                    "राजा जनक",
+                    "राजा सुग्रीव",
+                    "राजा जनमेजय"
+                ],
+                correctIndex: 1,
+                explanation: "माता सीता मिथिला के विदेहराज राजा जनक की पुत्री थीं, इसलिए उन्हें 'जानकी' और 'मैथिली' भी कहा जाता है।"
+            },
+            {
+                question: "श्रीराम को कितने वर्षों का वनवास मिला था?",
+                options: [
+                    "10 वर्ष",
+                    "12 वर्ष",
+                    "14 वर्ष",
+                    "16 वर्ष"
+                ],
+                correctIndex: 2,
+                explanation: "माता कैकेयी के वरदान के कारण मर्यादा पुरुषोत्तम श्रीराम को 14 वर्षों का वनवास प्राप्त हुआ था।"
+            },
+            {
+                question: "लंका में माता सीता किस वाटिका में रहती थीं?",
+                options: [
+                    "नन्दन वन",
+                    "अशोक वाटिका",
+                    "वृन्दावन",
+                    "चित्रकूट"
+                ],
+                correctIndex: 1,
+                explanation: "लंका में रावण द्वारा हरण के पश्चात माता सीता 'अशोक वाटिका' में अशोक वृक्ष के नीचे निवास करती थीं।"
+            }
+        ];
+
+        /* ==========================================================================
+           2. APPLICATION STATE & MASTER EXCEL STORAGE KEY
+           ========================================================================== */
+        const MASTER_STORAGE_KEY = "RK_SITA_MASTER_QUIZ_RECORDS_V1";
+        let soundEnabled = true;
+        let currentStudent = { name: "", roll: "", school: "" };
+        let activeQuestions = [];
+        let currentQuestionIdx = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let questionAnswered = false;
+        let autoNextTimeout = null;
+        let autoNextInterval = null;
+        let latestResultRecord = null;
+
+        /* ==========================================================================
+           3. LIVE DATE & DIGITAL CLOCK
+           ========================================================================== */
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'short', year: 'numeric', month: 'short', day: '2-digit' };
+            const formattedDate = now.toLocaleDateString('en-IN', dateOptions).toUpperCase();
+            const formattedTime = now.toLocaleTimeString('en-IN', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' }).toUpperCase();
+            
+            document.getElementById('live-date').textContent = formattedDate;
+            document.getElementById('live-clock').textContent = formattedTime;
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        /* ==========================================================================
+           4. WEB AUDIO API SYNTHESIZER (COPYRIGHT-FREE SOUNDS)
+           ========================================================================== */
+        const AudioEngine = (() => {
+            let ctx = null;
+            function getContext() {
+                if (!ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    ctx = new AudioCtx();
+                }
+                if (ctx.state === 'suspended') ctx.resume();
+                return ctx;
+            }
+
+            function playCorrectDing() {
+                if (!soundEnabled) return;
+                try {
+                    const audioCtx = getContext();
+                    const now = audioCtx.currentTime;
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc1.type = 'sine';
+                    osc2.type = 'triangle';
+                    osc1.frequency.setValueAtTime(587.33, now);       // D5
+                    osc1.frequency.setValueAtTime(880, now + 0.11);    // A5
+                    osc2.frequency.setValueAtTime(1174.66, now + 0.11); // D6
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.28, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc1.start(now);
+                    osc2.start(now + 0.11);
+                    osc1.stop(now + 0.56);
+                    osc2.stop(now + 0.56);
+                } catch (e) {}
+            }
+
+            function playWrongBuzz() {
+                if (!soundEnabled) return;
+                try {
+                    const audioCtx = getContext();
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(165, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.24, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 0.43);
+                } catch (e) {}
+            }
+
+            function playCompletionFanfare() {
+                if (!soundEnabled) return;
+                try {
+                    const audioCtx = getContext();
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+                    notes.forEach((freq, idx) => {
+                        const now = audioCtx.currentTime + idx * 0.12;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.001, now);
+                        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.46);
+                    });
+                } catch (e) {}
+            }
+
+            return { playCorrectDing, playWrongBuzz, playCompletionFanfare };
+        })();
+
+        document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+            showToast(soundEnabled ? "🔊 Sound Effects Enabled" : "🔇 Sound Effects Muted");
+        });
+
+        /* ==========================================================================
+           5. TOAST MESSAGE HELPER
+           ========================================================================== */
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        /* ==========================================================================
+           6. MASTER EXCEL DATABASE MANAGEMENT (PERSISTENT CONTINUOUS APPEND)
+           ========================================================================== */
+        function getMasterRecords() {
+            try {
+                const raw = localStorage.getItem(MASTER_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecordToMasterDatabase(record) {
+            const records = getMasterRecords();
+            records.push(record);
+            localStorage.setItem(MASTER_STORAGE_KEY, JSON.stringify(records));
+            updateMasterCountUI();
+            return records;
+        }
+
+        function updateMasterCountUI() {
+            const count = getMasterRecords().length;
+            const el1 = document.getElementById('master-record-count');
+            const el2 = document.getElementById('res-master-count');
+            if (el1) el1.textContent = count;
+            if (el2) el2.textContent = count;
+        }
+
+        function exportMasterExcelFile(autoTriggered = false) {
+            const records = getMasterRecords();
+            if (!records.length) {
+                showToast("⚠ No student records available yet in Master Excel.");
+                return;
+            }
+
+            // Map clean columns as specified
+            const formattedRows = records.map((r, index) => ({
+                "Serial No.": index + 1,
+                "Student Name": r.studentName,
+                "Roll Number": r.rollNumber,
+                "School Name": r.schoolName,
+                "Total Questions": r.totalQuestions,
+                "Correct Answers": r.correctAnswers,
+                "Wrong Answers": r.wrongAnswers,
+                "Percentage": r.percentage + "%",
+                "Performance Status": r.performanceStatus,
+                "Date": r.date,
+                "Time": r.time
+            }));
+
+            const worksheet = XLSX.utils.json_to_sheet(formattedRows);
+            worksheet['!cols'] = [
+                { wch: 10 }, { wch: 26 }, { wch: 15 }, { wch: 42 },
+                { wch: 16 }, { wch: 16 }, { wch: 15 }, { wch: 14 },
+                { wch: 20 }, { wch: 15 }, { wch: 15 }
+            ];
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Master_Student_Results");
+            XLSX.writeFile(workbook, "RK_SITA_Master_Student_Quiz_Database.xlsx");
+
+            if (!autoTriggered) {
+                showToast(`📊 Master Excel Downloaded (${records.length} student records)`);
+            }
+        }
+
+        updateMasterCountUI();
+        document.getElementById('download-master-excel-btn').addEventListener('click', () => exportMasterExcelFile(false));
+
+        /* ==========================================================================
+           7. PDF REPORT GENERATION & AUTOMATED EMAIL BACKUP SYSTEM
+           ========================================================================== */
+        function generateStudentPDF(record, autoDownload = true) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Header Banner
+            doc.setFillColor(10, 18, 48);
+            doc.rect(0, 0, 210, 42, 'F');
+            doc.setTextColor(255, 230, 0);
+            doc.setFontSize(16);
+            doc.setFont("helvetica", "bold");
+            doc.text("R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU", 105, 16, { align: "center" });
+
+            doc.setTextColor(0, 243, 255);
+            doc.setFontSize(11);
+            doc.text("CLASS-12 SANSKRIT SHASHWATI PART-2 | OFFICIAL QUIZ REPORT", 105, 25, { align: "center" });
+
+            doc.setTextColor(220, 220, 220);
+            doc.setFontSize(9);
+            doc.text("Copyright (c) DR. RAJ KUMAR", 105, 34, { align: "center" });
+
+            // Student Details Box
+            doc.setDrawColor(0, 150, 200);
+            doc.setLineWidth(0.6);
+            doc.roundedRect(15, 50, 180, 48, 3, 3);
+
+            doc.setTextColor(20, 20, 40);
+            doc.setFontSize(13);
+            doc.setFont("helvetica", "bold");
+            doc.text("STUDENT DETAILS", 22, 60);
+
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Student Name : ${record.studentName}`, 22, 70);
+            doc.text(`Roll Number  : ${record.rollNumber}`, 22, 78);
+            doc.text(`School Name  : ${record.schoolName}`, 22, 86);
+            doc.text(`Date & Time  : ${record.date} | ${record.time}`, 22, 94);
+
+            // Result Summary Box
+            doc.roundedRect(15, 106, 180, 68, 3, 3);
+            doc.setFontSize(13);
+            doc.setFont("helvetica", "bold");
+            doc.text("QUIZ PERFORMANCE SUMMARY", 22, 116);
+
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Total Questions    : ${record.totalQuestions}`, 22, 128);
+            doc.text(`Correct Answers    : ${record.correctAnswers}`, 22, 137);
+            doc.text(`Wrong Answers      : ${record.wrongAnswers}`, 22, 146);
+            doc.setFont("helvetica", "bold");
+            doc.text(`Percentage Score   : ${record.percentage}%`, 22, 156);
+            doc.text(`Performance Status : ${record.performanceStatus}`, 22, 165);
+
+            // Footer
+            doc.setFontSize(9);
+            doc.setFont("helvetica", "italic");
+            doc.setTextColor(100, 100, 100);
+            doc.text("Automated Backup Report Generated for: sitahighschoolpalamu@gmail.com", 105, 192, { align: "center" });
+
+            const safeName = record.studentName.replace(/[^a-zA-Z0-9]/g, '_') || 'Student';
+            const filename = `Quiz_Report_${safeName}_${record.rollNumber}.pdf`;
+
+            if (autoDownload) {
+                doc.save(filename);
+            }
+            return filename;
+        }
+
+        function triggerEmailBackupDraft(record) {
+            const recipient = "sitahighschoolpalamu@gmail.com";
+            const subject = encodeURIComponent("Student Quiz Test Backup Report");
+            const bodyText = 
+`R.K. SITA +2 HIGH SCHOOL, HARIHARGANJ, PALAMU
+Subject: Class-12 Sanskrit Shashwati Part-2 ("Yogasya Vaishishtyam")
+------------------------------------------------------------
+STUDENT QUIZ TEST BACKUP REPORT
+------------------------------------------------------------
+Student Name       : ${record.studentName}
+Roll Number        : ${record.rollNumber}
+School Name        : ${record.schoolName}
+Total Questions    : ${record.totalQuestions}
+Correct Answers    : ${record.correctAnswers}
+Wrong Answers      : ${record.wrongAnswers}
+Percentage Score   : ${record.percentage}%
+Performance Status : ${record.performanceStatus}
+Date               : ${record.date}
+Time               : ${record.time}
+------------------------------------------------------------
+Note: The Student PDF Report & Master Excel Record have been generated locally.
+Copyright © DR. RAJ KUMAR`;
+
+            const mailtoLink = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+            window.open(mailtoLink, '_blank');
+        }
+
+        /* ==========================================================================
+           8. STUDENT REGISTRATION FORM VALIDATION & START QUIZ
+           ========================================================================== */
+        document.getElementById('student-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name');
+            const rollInput = document.getElementById('student-roll');
+            const schoolInput = document.getElementById('student-school');
+
+            const nameVal = nameInput.value.trim();
+            const rollVal = rollInput.value.trim();
+            const schoolVal = schoolInput.value.trim();
+
+            let isValid = true;
+
+            if (!nameVal) {
+                document.getElementById('err-name').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-name').classList.add('hidden');
+            }
+
+            if (!rollVal) {
+                document.getElementById('err-roll').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-roll').classList.add('hidden');
+            }
+
+            if (!schoolVal) {
+                document.getElementById('err-school').classList.remove('hidden');
+                isValid = false;
+            } else {
+                document.getElementById('err-school').classList.add('hidden');
+            }
+
+            if (!isValid) {
+                AudioEngine.playWrongBuzz();
+                showToast("⚠ सभी फ़ील्ड भरना अनिवार्य है!");
+                return;
+            }
+
+            currentStudent = {
+                name: nameVal,
+                roll: rollVal,
+                school: schoolVal
+            };
+
+            document.getElementById('display-student-name').textContent = currentStudent.name;
+            document.getElementById('display-student-roll').textContent = currentStudent.roll;
+
+            startQuizSession();
+        });
+
+        /* ==========================================================================
+           9. CORE QUIZ ENGINE (SHUFFLE, RENDER 2x2, ANSWER CHECK, AUTO-NEXT)
+           ========================================================================== */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuizSession() {
+            clearTimers();
+            // Keep questions ordered or randomized cleanly while always numbering 1, 2, 3...
+            activeQuestions = [...QUESTION_BANK];
+            currentQuestionIdx = 0;
+            correctCount = 0;
+            wrongCount = 0;
+
+            document.getElementById('live-score').textContent = "0";
+            document.getElementById('registration-modal').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderCurrentQuestion();
+        }
+
+        function clearTimers() {
+            if (autoNextTimeout) clearTimeout(autoNextTimeout);
+            if (autoNextInterval) clearInterval(autoNextInterval);
+        }
+
+        function renderCurrentQuestion() {
+            clearTimers();
+            questionAnswered = false;
+            const qObj = activeQuestions[currentQuestionIdx];
+            const total = activeQuestions.length;
+            const qNumber = currentQuestionIdx + 1;
+
+            document.getElementById('question-counter').textContent = `${qNumber} / ${total}`;
+            document.getElementById('question-serial-badge').textContent = qNumber;
+            document.getElementById('question-text').textContent = `प्रश्न ${qNumber}. ${qObj.question}`;
+            document.getElementById('quiz-progress-bar').style.width = `${(qNumber / total) * 100}%`;
+
+            // Hide explanation panel
+            document.getElementById('explanation-panel').classList.add('hidden');
+
+            // Render strict 2x2 Options Grid
+            const container = document.getElementById('options-container');
+            container.innerHTML = "";
+            const labels = ["A", "B", "C", "D"];
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.dataset.index = idx;
+                btn.innerHTML = `
+                    <span class="option-badge">${labels[idx]}</span>
+                    <span class="text-sm sm:text-base md:text-lg font-bold leading-snug">${optText}</span>
+                `;
+                btn.addEventListener('click', () => handleOptionSelect(idx, btn));
+                container.appendChild(btn);
+            });
+        }
+
+        function handleOptionSelect(selectedIdx, selectedBtn) {
+            if (questionAnswered) return; // Prevent double answering
+            questionAnswered = true;
+
+            const qObj = activeQuestions[currentQuestionIdx];
+            const allButtons = document.querySelectorAll('#options-container .option-btn');
+            const isCorrect = selectedIdx === qObj.correctIndex;
+
+            // Disable all option buttons immediately
+            allButtons.forEach(btn => btn.disabled = true);
+
+            const feedbackBadge = document.getElementById('feedback-badge');
+
+            if (isCorrect) {
+                correctCount++;
+                document.getElementById('live-score').textContent = correctCount;
+                selectedBtn.classList.add('option-correct');
+                AudioEngine.playCorrectDing();
+
+                feedbackBadge.textContent = "✔ सही उत्तर (CORRECT)";
+                feedbackBadge.className = "text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-500/30 text-emerald-300 border border-emerald-400";
+            } else {
+                wrongCount++;
+                selectedBtn.classList.add('option-wrong');
+                // Highlight correct option
+                allButtons[qObj.correctIndex].classList.add('option-correct');
+                AudioEngine.playWrongBuzz();
+
+                feedbackBadge.textContent = "✖ गलत उत्तर (INCORRECT)";
+                feedbackBadge.className = "text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-red-500/30 text-red-300 border border-red-400";
+            }
+
+            // Show Explanation
+            document.getElementById('explanation-text').textContent = qObj.explanation;
+            const expPanel = document.getElementById('explanation-panel');
+            expPanel.classList.remove('hidden');
+
+            const isLast = currentQuestionIdx === activeQuestions.length - 1;
+            document.getElementById('next-btn-label').textContent = isLast ? "Finish & View Result 🏆" : "Next Question ➔";
+
+            // Auto-next countdown (6 seconds) so user has time to read explanation or click immediately
+            let secondsLeft = 6;
+            const timerEl = document.getElementById('auto-next-timer');
+            timerEl.textContent = `Auto-next in ${secondsLeft}s`;
+
+            autoNextInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft > 0) {
+                    timerEl.textContent = `Auto-next in ${secondsLeft}s`;
+                } else {
+                    clearInterval(autoNextInterval);
+                }
+            }, 1000);
+
+            autoNextTimeout = setTimeout(() => {
+                goToNextStep();
+            }, 6000);
+        }
+
+        document.getElementById('next-question-btn').addEventListener('click', () => {
+            goToNextStep();
+        });
+
+        function goToNextStep() {
+            clearTimers();
+            if (currentQuestionIdx < activeQuestions.length - 1) {
+                currentQuestionIdx++;
+                renderCurrentQuestion();
+            } else {
+                completeQuizAndShowResults();
+            }
+        }
+
+        /* ==========================================================================
+           10. RESULT SCREEN, EXCEL APPEND, PDF GENERATION & EMAIL BACKUP
+           ========================================================================== */
+        function getPerformanceStatus(percentage) {
+            if (percentage >= 80) return "Excellent";
+            if (percentage >= 60) return "Good";
+            if (percentage >= 40) return "Average";
+            return "Needs Improvement";
+        }
+
+        function completeQuizAndShowResults() {
+            AudioEngine.playCompletionFanfare();
+
+            const total = activeQuestions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+            const status = getPerformanceStatus(percentage);
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('en-IN', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            latestResultRecord = {
+                studentName: currentStudent.name,
+                rollNumber: currentStudent.roll,
+                schoolName: currentStudent.school,
+                totalQuestions: total,
+                correctAnswers: correctCount,
+                wrongAnswers: wrongCount,
+                percentage: percentage,
+                performanceStatus: status,
+                date: dateStr,
+                time: timeStr
+            };
+
+            // 1. Append to Master Excel Database (Continuous, never overwrites)
+            saveRecordToMasterDatabase(latestResultRecord);
+
+            // Switch Screens
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            // Populate Result UI
+            document.getElementById('result-student-banner').textContent =
+                `${currentStudent.name} • Roll No: ${currentStudent.roll} • ${currentStudent.school}`;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-correct').textContent = correctCount;
+            document.getElementById('res-wrong').textContent = wrongCount;
+            document.getElementById('res-status').textContent = status;
+            document.getElementById('performance-title-badge').textContent = status;
+            document.getElementById('result-percentage-big').textContent = `${percentage}%`;
+            document.getElementById('res-bar-label').textContent = `${percentage}%`;
+
+            // Animate Linear & Circular Progress Meters
+            const circumference = 2 * Math.PI * 50; // 314.16
+            const offset = circumference - (percentage / 100) * circumference;
+            const circleBar = document.getElementById('result-circle-bar');
+            const linearBar = document.getElementById('res-linear-bar');
+
+            setTimeout(() => {
+                circleBar.style.strokeDashoffset = offset;
+                linearBar.style.width = `${percentage}%`;
+            }, 120);
+
+            // 2. Automatically Export Master Excel & Student PDF Report
+            exportMasterExcelFile(true);
+            generateStudentPDF(latestResultRecord, true);
+
+            // 3. Automatically Prepare Email Backup Draft
+            setTimeout(() => {
+                triggerEmailBackupDraft(latestResultRecord);
+            }, 800);
+
+            showToast("✅ Result saved to Master Excel, PDF generated & Email backup prepared!");
+        }
+
+        // Result Screen Action Buttons
+        document.getElementById('btn-download-excel').addEventListener('click', () => exportMasterExcelFile(false));
+        document.getElementById('btn-download-pdf').addEventListener('click', () => {
+            if (latestResultRecord) generateStudentPDF(latestResultRecord, true);
+        });
+        document.getElementById('btn-email-backup').addEventListener('click', () => {
+            if (latestResultRecord) triggerEmailBackupDraft(latestResultRecord);
+        });
+        document.getElementById('btn-restart-quiz').addEventListener('click', () => {
+            // Return to student registration so next student can enter details or same student can retake
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('registration-modal').classList.remove('hidden');
+            document.getElementById('student-name').value = "";
+            document.getElementById('student-roll').value = "";
+        });
+
+        /* ==========================================================================
+           11. FUTURISTIC FLOATING PARTICLES CANVAS
+           ========================================================================== */
+        (function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const colors = ['#00f3ff', '#ffe600', '#3b82f6', '#a855f7'];
+            for (let i = 0; i < 55; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2.2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: -Math.random() * 0.6 - 0.2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random() * 0.6 + 0.25
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) p.y = canvas.height + 10;
+                    if (p.x < -10) p.x = canvas.width + 10;
+                    if (p.x > canvas.width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                ctx.shadowBlur = 0;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCUuDcoiGUxlusU_GLhh6Prdf5cgjReS6c",
+  authDomain: "edu-johar.firebaseapp.com",
+  databaseURL: "https://edu-johar-default-rtdb.firebaseio.com",
+  projectId: "edu-johar",
+  storageBucket: "edu-johar.firebasestorage.app",
+  messagingSenderId: "623572876941",
+  appId: "1:623572876941:web:1a73e7a003a5a1018a2cc4",
+  measurementId: "G-DDBX0GVB0T"
+};
+</body>
+</html>
